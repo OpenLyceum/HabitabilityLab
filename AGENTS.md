@@ -69,6 +69,9 @@ Standard fleet pattern:
 - Every screen has a wrapper `Node` with `pdomOrder` (Reset All last) and a `*KeyboardHelpContent`.
 - Custom keyboard interactions: the Energy Balance planet (left/right, Shift for smaller steps) and
   the Aging Star age cursor (same keys), both `KeyboardDragListener`s on focusable nodes.
+- Zone Edges planet dots in `ZoneDiagramNode` and `ZoneSystemViewNode` are pointer-only shortcuts;
+  every star and planet has a full keyboard path via the Star combo box and Planet radio group in
+  `ZoneEdgesScreenView`.
 - Zone status is shown in words as well as colour.
 
 ## Compliance carve-outs

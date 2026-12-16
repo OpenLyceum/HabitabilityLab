@@ -110,6 +110,8 @@ export class ZoneDiagramNode extends Node {
         touchArea: Shape.circle(0, 0, ZONE_DIAGRAM_NODE_SETTINGS.DOT_RADIUS_SEGMENT_2),
         mouseArea: Shape.circle(0, 0, ZONE_DIAGRAM_NODE_SETTINGS.DOT_RADIUS_SEGMENT_3),
       });
+      // Pointer-only shortcut: keyboard users reach every curated planet via the
+      // Star ComboBox and Planet radio buttons in ZoneEdgesScreenView.
       dot.addInputListener(new FireListener({ fire: () => model.selectByName(planet.name) }));
       model.systemProperty.link((system) => {
         const inSystem = system.key === planet.host;
@@ -131,6 +133,8 @@ export class ZoneDiagramNode extends Node {
         cursor: "pointer",
         touchArea: Shape.circle(0, 0, ZONE_DIAGRAM_NODE_SETTINGS.DOT_RADIUS_SEGMENT_5),
       });
+      // Pointer-only shortcut: keyboard users reach every Solar System planet via
+      // the Star ComboBox ("Sun (Solar System)") and Planet radio buttons in ZoneEdgesScreenView.
       dot.addInputListener(
         new FireListener({
           fire: () => {

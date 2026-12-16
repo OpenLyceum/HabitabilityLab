@@ -102,6 +102,8 @@ export class ZoneSystemViewNode extends Node {
             cursor: "pointer",
             touchArea: Shape.circle(0, 0, ZONE_SYSTEM_VIEW_NODE_SETTINGS.DOT_RADIUS),
           });
+          // Pointer-only shortcut: keyboard users reach every planet in the active
+          // system via the Planet radio buttons in ZoneEdgesScreenView.
           dot.addInputListener(
             new FireListener({
               fire: () => {
