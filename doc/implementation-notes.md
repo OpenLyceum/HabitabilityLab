@@ -5,21 +5,23 @@ Developer-facing notes. The physics is in [model.md](./model.md).
 ## Architecture
 
 ```
-main.ts
-  ├─ EnergyBalanceScreen   EnergyBalanceModel  ─ EnergyBalanceScreenView
-  ├─ GreenhouseScreen      GreenhouseModel     ─ GreenhouseScreenView
-  ├─ ZoneEdgesScreen       ZoneEdgesModel      ─ ZoneEdgesScreenView
-  ├─ AgingStarScreen       AgingStarModel      ─ AgingStarScreenView
-  └─ EscapeScreen          EscapeModel         ─ EscapeScreenView
+src/main.ts
+  ├─ src/energy-balance/  EnergyBalanceScreen  ─ EnergyBalanceModel  ─ EnergyBalanceScreenView
+  ├─ src/greenhouse/      GreenhouseScreen     ─ GreenhouseModel     ─ GreenhouseScreenView
+  ├─ src/zone-edges/      ZoneEdgesScreen      ─ ZoneEdgesModel      ─ ZoneEdgesScreenView
+  ├─ src/aging-star/      AgingStarScreen      ─ AgingStarModel      ─ AgingStarScreenView
+  └─ src/escape/          EscapeScreen         ─ EscapeModel         ─ EscapeScreenView
 
 src/common/model/   pure physics (no scenery): climate, water, habitableZone, stellarTracks,
                     tidalLock, escape, planets (+ data/planets.json, data/shzStars.ts)
-src/common/view/    ChartFrameNode, controls, formatters, fluxArrows, StarNode, zoneStatusView
-src/preferences/    "Show equations" preference (query parameter ?showEquations)
+src/common/view/    ChartFrameNode, chartUtils, controls, formatters, fluxArrows, StarNode,
+                    zoneStatusView
+src/preferences/    "Show equations" preference (`?showEquations` / `?showEquations=true`, off by default)
 ```
 
-The five screen models are independent. `main.ts` passes one preferences model to the dialog and
-the screens that display equations.
+The five screen models are independent. `src/main.ts` passes one `HabitabilityLabPreferencesModel` to
+the preferences dialog and the four screens that display equations (`EnergyBalanceScreen`,
+`GreenhouseScreen`, `ZoneEdgesScreen`, `EscapeScreen`; `AgingStarScreen` does not take preferences).
 
 ## Decisions
 
@@ -61,8 +63,14 @@ the screens that display equations.
   check values, Kopparapu distances for the Sun, the Sun's track, lock times, Jeans escape, the
   shoreline classification of the Solar System).
 - `tests/screenModels.test.ts` exercises each screen model (presets, settling, history, CHZ,
-  playback, molecule escape).
-- `tests/memory-leak.test.ts` and the Playwright fuzz smoke come from the template.
+  playback, molecule escape); `tests/TimeModel.test.ts` covers the shared clock.
+- `tests/memory-leak.test.ts` checks disposal and garbage collection of `TimeModel`, rebuilt Zone
+  Edges planet radio groups, and `StarNode` (the five screen models and views live for the lifetime
+  of the sim).
 - `tests/viewRegressions.test.ts` keeps the timeline and localized strings alive while checking
   that replaced milestone labels are collected, and checks extreme temperatures against the real
   history chart and the thermometer's supported range.
+- Node >= 26 is required (`node` runs TypeScript scripts such as `scripts/extract-planets.ts`
+  directly). Fleet checks also cover Playwright fuzz (`npm run test:fuzz`), headless and browser
+  soak suites (`npm run test:soak`), dependency boundaries (`npm run check:architecture`,
+  `npm run test:architecture`), and unused-code checks (`npm run check:unused`).
