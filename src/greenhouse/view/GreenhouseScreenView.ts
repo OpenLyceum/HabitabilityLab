@@ -13,10 +13,13 @@ import type { HabitabilityLabPreferencesModel } from "../../preferences/Habitabi
  */
 
 import { DerivedProperty, PatternStringProperty } from "scenerystack/axon";
+import { roundSymmetric } from "scenerystack/dot";
 import { type EmptySelfOptions, optionize } from "scenerystack/phet-core";
+import { StringUtils } from "scenerystack/phetcommon";
 import { Node, VBox } from "scenerystack/scenery";
 import { ResetAllButton } from "scenerystack/scenery-phet";
 import { ScreenView, type ScreenViewOptions } from "scenerystack/sim";
+import { Utterance } from "scenerystack/utterance-queue";
 import { FLAT_RESET_ALL_BUTTON_OPTIONS } from "../../common/HabitabilityLabButtonOptions.js";
 import { HabitabilityLabPanel } from "../../common/HabitabilityLabPanel.js";
 import type { WaterPhase } from "../../common/model/water.js";
@@ -207,23 +210,29 @@ export class GreenhouseScreenView extends ScreenView {
       }),
       DIAGRAM_WIDTH,
     );
-    const verdictText = createReadout(
-      new DerivedProperty(
-        [
-          model.phaseProperty,
-          strings.verdictIceStringProperty,
-          strings.verdictLiquidStringProperty,
-          strings.verdictVapourStringProperty,
-          strings.verdictSupercriticalStringProperty,
-        ],
-        (phase, ice, liquid, vapour, supercritical) =>
-          phase === "ice" ? ice : phase === "liquid" ? liquid : phase === "vapour" ? vapour : supercritical,
-      ),
-      DIAGRAM_WIDTH,
+    const verdictStringProperty = new DerivedProperty(
+      [
+        model.phaseProperty,
+        strings.verdictIceStringProperty,
+        strings.verdictLiquidStringProperty,
+        strings.verdictVapourStringProperty,
+        strings.verdictSupercriticalStringProperty,
+      ],
+      (phase, ice, liquid, vapour, supercritical) =>
+        phase === "ice" ? ice : phase === "liquid" ? liquid : phase === "vapour" ? vapour : supercritical,
     );
+    const verdictText = createReadout(verdictStringProperty, DIAGRAM_WIDTH);
     verdictText.font = FONTS.TITLE;
     model.phaseProperty.link((phase) => {
       verdictText.fill = phaseColor(phase);
+    });
+    const phaseUtterance = new Utterance();
+    model.phaseProperty.lazyLink(() => {
+      phaseUtterance.alert = StringUtils.fillIn(a11y.responses.waterPhasePatternStringProperty.value, {
+        temperature: roundSymmetric(model.surfaceTemperatureProperty.value),
+        verdict: verdictStringProperty.value,
+      });
+      this.addAccessibleContextResponse(phaseUtterance);
     });
     const readouts = new HabitabilityLabPanel(
       new VBox({

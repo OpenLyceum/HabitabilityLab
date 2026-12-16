@@ -152,7 +152,10 @@ export class AgingStarScreenView extends ScreenView {
         ),
       ],
     });
-    const zoomCheckbox = createCheckbox(model.zoomLateProperty, strings.zoomLateStringProperty);
+    const zoomCheckbox = createCheckbox(model.zoomLateProperty, strings.zoomLateStringProperty, {
+      accessibleContextResponseChecked: a11y.responses.zoomOnStringProperty,
+      accessibleContextResponseUnchecked: a11y.responses.zoomOffStringProperty,
+    });
     const explanationButton = createExplanationButton(
       strings.explanationTitleStringProperty,
       [

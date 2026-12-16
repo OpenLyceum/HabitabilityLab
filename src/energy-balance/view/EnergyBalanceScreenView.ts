@@ -14,7 +14,9 @@ import type { HabitabilityLabPreferencesModel } from "../../preferences/Habitabi
  */
 
 import { DerivedProperty, PatternStringProperty } from "scenerystack/axon";
+import { roundSymmetric } from "scenerystack/dot";
 import { type EmptySelfOptions, optionize } from "scenerystack/phet-core";
+import { StringUtils } from "scenerystack/phetcommon";
 import { Node, VBox } from "scenerystack/scenery";
 import { ResetAllButton, TimeControlNode, TimeSpeed } from "scenerystack/scenery-phet";
 import { ScreenView, type ScreenViewOptions } from "scenerystack/sim";
@@ -226,7 +228,14 @@ export class EnergyBalanceScreenView extends ScreenView {
     measuredText.fill = HabitabilityLabColors.measuredColorProperty;
     const jumpButton = createPushButton(
       strings.jumpToEquilibriumStringProperty,
-      () => model.jumpToEquilibrium(),
+      () => {
+        model.jumpToEquilibrium();
+        jumpButton.addAccessibleContextResponse(
+          StringUtils.fillIn(a11y.responses.jumpedToEquilibriumPatternStringProperty.value, {
+            temperature: roundSymmetric(model.equilibriumTemperatureProperty.value),
+          }),
+        );
+      },
       BARS_PANEL_WIDTH - 10,
       true,
     );

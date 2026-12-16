@@ -13,17 +13,19 @@ import type { HabitabilityLabPreferencesModel } from "../../preferences/Habitabi
 
 import { DerivedProperty, Multilink, PatternStringProperty } from "scenerystack/axon";
 import { type EmptySelfOptions, optionize } from "scenerystack/phet-core";
+import { StringUtils } from "scenerystack/phetcommon";
 import { Node, RichText, Text, VBox } from "scenerystack/scenery";
 import { ResetAllButton } from "scenerystack/scenery-phet";
 import { ScreenView, type ScreenViewOptions } from "scenerystack/sim";
 import { type AquaRadioButtonGroup, ComboBox } from "scenerystack/sun";
+import { Utterance } from "scenerystack/utterance-queue";
 import {
   FLAT_RESET_ALL_BUTTON_OPTIONS,
   HABITABILITY_LAB_COMBO_BOX_OPTIONS,
   LIGHT_SURFACE_TEXT_FILL,
 } from "../../common/HabitabilityLabButtonOptions.js";
 import { HabitabilityLabPanel } from "../../common/HabitabilityLabPanel.js";
-import { formatSignificant } from "../../common/view/chartUtils.js";
+import { formatSignificant, toPlainText } from "../../common/view/chartUtils.js";
 import {
   createCheckbox,
   createEquationNode,
@@ -213,7 +215,23 @@ export class ZoneEdgesScreenView extends ScreenView {
       })),
       a11y.controls.planetMassStringProperty,
     );
-    const archiveCheckbox = createCheckbox(model.showArchiveProperty, strings.showArchiveStringProperty);
+    const archiveCheckbox = createCheckbox(model.showArchiveProperty, strings.showArchiveStringProperty, {
+      accessibleContextResponseChecked: a11y.responses.archiveShownStringProperty,
+      accessibleContextResponseUnchecked: a11y.responses.archiveHiddenStringProperty,
+    });
+    const planetUtterance = new Utterance();
+    model.selectedPlanetProperty.lazyLink((planet) => {
+      const status = model.selectedStatusProperty.value;
+      if (!(planet && status)) {
+        return;
+      }
+      planetUtterance.alert = StringUtils.fillIn(a11y.planetDetailsPatternStringProperty.value, {
+        name: planet.bodyKey ? bodyNameProperty(planet.bodyKey).value : planet.name,
+        starlight: toPlainText(formatSignificant(planet.insolation, 2)),
+        status: zoneStatusStringProperty(status).value,
+      });
+      this.addAccessibleContextResponse(planetUtterance);
+    });
     const explanationButton = createExplanationButton(
       strings.explanationTitleStringProperty,
       [

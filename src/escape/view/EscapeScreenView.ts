@@ -13,12 +13,14 @@ import type { HabitabilityLabPreferencesModel } from "../../preferences/Habitabi
 
 import { DerivedProperty, PatternStringProperty, type TReadOnlyProperty } from "scenerystack/axon";
 import { type EmptySelfOptions, optionize } from "scenerystack/phet-core";
+import { StringUtils } from "scenerystack/phetcommon";
 import { HBox, Node, RichText, VBox } from "scenerystack/scenery";
 import { ResetAllButton } from "scenerystack/scenery-phet";
 import { ScreenView, type ScreenViewOptions } from "scenerystack/sim";
+import { Utterance } from "scenerystack/utterance-queue";
 import { FLAT_RESET_ALL_BUTTON_OPTIONS } from "../../common/HabitabilityLabButtonOptions.js";
 import { HabitabilityLabPanel } from "../../common/HabitabilityLabPanel.js";
-import { formatSignificant } from "../../common/view/chartUtils.js";
+import { formatSignificant, toPlainText } from "../../common/view/chartUtils.js";
 import {
   createCheckbox,
   createEquationNode,
@@ -128,7 +130,20 @@ export class EscapeScreenView extends ScreenView {
         significantFigures: ESCAPE_SCREEN_VIEW_SETTINGS.TEMPERATURE_CONTROL_SIGNIFICANT_FIGURES,
       },
     );
-    const exoplanetsCheckbox = createCheckbox(model.showExoplanetsProperty, strings.showExoplanetsStringProperty);
+    const exoplanetsCheckbox = createCheckbox(model.showExoplanetsProperty, strings.showExoplanetsStringProperty, {
+      accessibleContextResponseChecked: a11y.responses.exoplanetsShownStringProperty,
+      accessibleContextResponseUnchecked: a11y.responses.exoplanetsHiddenStringProperty,
+    });
+    const retainedUtterance = new Utterance();
+    model.retainedProperty.lazyLink((retained) => {
+      const pattern = retained
+        ? a11y.responses.gasRetainedPatternStringProperty.value
+        : a11y.responses.gasLostPatternStringProperty.value;
+      retainedUtterance.alert = StringUtils.fillIn(pattern, {
+        gas: toPlainText(gasNames[`${model.gasProperty.value}StringProperty`].value),
+      });
+      this.addAccessibleContextResponse(retainedUtterance);
+    });
     const shorelineNote = new RichText(strings.shorelineNoteStringProperty, {
       font: FONTS.SMALL,
       fill: HabitabilityLabColors.mutedTextColorProperty,

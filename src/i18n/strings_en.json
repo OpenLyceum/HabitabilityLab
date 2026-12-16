@@ -24,6 +24,9 @@
         "jump": "Jump to equilibrium",
         "explanation": "Explanation of energy balance",
         "heatSpread": "How the heat spreads"
+      },
+      "responses": {
+        "jumpedToEquilibriumPattern": "Temperature jumped to equilibrium at {{temperature}} kelvin."
       }
     },
     "greenhouse": {
@@ -36,6 +39,9 @@
       "controls": {
         "planet": "Planet preset",
         "explanation": "Explanation of the greenhouse effect and water"
+      },
+      "responses": {
+        "waterPhasePattern": "At {{temperature}} kelvin: {{verdict}}"
       }
     },
     "zoneEdges": {
@@ -51,6 +57,10 @@
         "planets": "Planet",
         "planetMass": "Planet mass for the inner edge",
         "explanation": "Explanation of the habitable-zone edges"
+      },
+      "responses": {
+        "archiveShown": "All archive planets under 2 Earth radii shown.",
+        "archiveHidden": "Archive planets hidden."
       }
     },
     "agingStar": {
@@ -66,6 +76,10 @@
         "age": "Age of the star",
         "chzDuration": "Duration for the continuously habitable zone",
         "explanation": "Explanation of the aging star"
+      },
+      "responses": {
+        "zoomOn": "Zoomed in on the late stages of the star's life.",
+        "zoomOff": "Showing the full life of the star."
       }
     },
     "escape": {
@@ -81,6 +95,12 @@
         "body": "Body preset",
         "gas": "Gas",
         "explanation": "Explanation of atmospheric escape"
+      },
+      "responses": {
+        "gasRetainedPattern": "{{gas}} is kept for billions of years.",
+        "gasLostPattern": "{{gas}} leaks away over time.",
+        "exoplanetsShown": "Exoplanets with measured mass and radius shown.",
+        "exoplanetsHidden": "Exoplanets hidden."
       }
     }
   },

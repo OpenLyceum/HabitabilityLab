@@ -24,6 +24,9 @@
         "jump": "Ir al equilibrio",
         "explanation": "Explicación del balance energético",
         "heatSpread": "Cómo se reparte el calor"
+      },
+      "responses": {
+        "jumpedToEquilibriumPattern": "La temperatura saltó al equilibrio a {{temperature}} kelvin."
       }
     },
     "greenhouse": {
@@ -36,6 +39,9 @@
       "controls": {
         "planet": "Planeta predefinido",
         "explanation": "Explicación del efecto invernadero y el agua"
+      },
+      "responses": {
+        "waterPhasePattern": "A {{temperature}} kelvin: {{verdict}}"
       }
     },
     "zoneEdges": {
@@ -51,6 +57,10 @@
         "planets": "Planeta",
         "planetMass": "Masa del planeta para el límite interior",
         "explanation": "Explicación de los límites de la zona habitable"
+      },
+      "responses": {
+        "archiveShown": "Se muestran todos los planetas del archivo de menos de 2 radios terrestres.",
+        "archiveHidden": "Planetas del archivo ocultos."
       }
     },
     "agingStar": {
@@ -66,6 +76,10 @@
         "age": "Edad de la estrella",
         "chzDuration": "Duración para la zona continuamente habitable",
         "explanation": "Explicación de la estrella que envejece"
+      },
+      "responses": {
+        "zoomOn": "Vista ampliada de las etapas finales de la vida de la estrella.",
+        "zoomOff": "Se muestra toda la vida de la estrella."
       }
     },
     "escape": {
@@ -81,6 +95,12 @@
         "body": "Cuerpo predefinido",
         "gas": "Gas",
         "explanation": "Explicación del escape atmosférico"
+      },
+      "responses": {
+        "gasRetainedPattern": "{{gas}} se retiene durante miles de millones de años.",
+        "gasLostPattern": "{{gas}} se escapa poco a poco.",
+        "exoplanetsShown": "Se muestran los exoplanetas con masa y radio medidos.",
+        "exoplanetsHidden": "Exoplanetas ocultos."
       }
     }
   },
