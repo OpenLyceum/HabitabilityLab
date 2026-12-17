@@ -76,9 +76,7 @@ Standard fleet pattern:
 
 ## Compliance carve-outs
 
-- **Hardcoded colours (physical LUT):** `STAR_COLORS` in `HabitabilityLabColors.ts` is an
-  apparent-colour-vs-T_eff table, not a themeable `ProfileColorProperty`. `StarNode` interpolates
-  it at paint time; compliance greps still flag the hex strings.
+None. This sim follows the template, the compliance audit and the skill probes without approved deviations.
 
 ## Commands
 
