@@ -16,7 +16,7 @@ import { formatSignificant } from "./chartUtils.js";
 
 /** "{{value}} {{units}}" with the localized pattern. */
 export function valueWithUnits(value: string, units: string): string {
-  return StringUtils.fillIn(StringManager.getInstance().getUnits().valueUnitsPatternStringProperty.value, {
+  return StringUtils.fillIn(StringManager.getInstance().getUnitStrings().valueUnitsPatternStringProperty.value, {
     value: value,
     units: units,
   });
@@ -27,7 +27,7 @@ const formatWhole = (value: number): string => String(roundSymmetric(value)).rep
 
 /** A temperature in kelvin: "288 K". */
 export function formatKelvin(kelvin: number): string {
-  return valueWithUnits(formatWhole(kelvin), StringManager.getInstance().getUnits().kelvinStringProperty.value);
+  return valueWithUnits(formatWhole(kelvin), StringManager.getInstance().getUnitStrings().kelvinStringProperty.value);
 }
 
 /** A temperature with Celsius alongside: "288 K (15 °C)". */
@@ -35,7 +35,7 @@ export function formatTemperature(kelvin: number): string {
   const strings = StringManager.getInstance();
   return StringUtils.fillIn(strings.getCommonStrings().temperaturePatternStringProperty.value, {
     kelvin: formatKelvin(kelvin),
-    celsius: valueWithUnits(formatWhole(kelvin - 273.15), strings.getUnits().celsiusStringProperty.value),
+    celsius: valueWithUnits(formatWhole(kelvin - 273.15), strings.getUnitStrings().celsiusStringProperty.value),
   });
 }
 
@@ -43,7 +43,7 @@ export function formatTemperature(kelvin: number): string {
 export function formatStarlight(starlightEarth: number): string {
   return valueWithUnits(
     formatSignificant(starlightEarth, FORMATTERS_SETTINGS.FORMAT_STARLIGHT_DIGITS),
-    StringManager.getInstance().getUnits().earthFluxStringProperty.value,
+    StringManager.getInstance().getUnitStrings().earthFluxStringProperty.value,
   );
 }
 
@@ -51,7 +51,7 @@ export function formatStarlight(starlightEarth: number): string {
 export function formatFlux(watts: number): string {
   return valueWithUnits(
     watts >= 100 ? String(roundSymmetric(watts)) : formatSignificant(watts, FORMATTERS_SETTINGS.FORMAT_FLUX_DIGITS),
-    StringManager.getInstance().getUnits().wattsPerSquareMetreStringProperty.value,
+    StringManager.getInstance().getUnitStrings().wattsPerSquareMetreStringProperty.value,
   );
 }
 
@@ -59,13 +59,13 @@ export function formatFlux(watts: number): string {
 export function formatAU(au: number): string {
   return valueWithUnits(
     formatSignificant(au, FORMATTERS_SETTINGS.FORMAT_AU_DIGITS),
-    StringManager.getInstance().getUnits().auStringProperty.value,
+    StringManager.getInstance().getUnitStrings().auStringProperty.value,
   );
 }
 
 /** An age given in Myr: in Myr below 1000, else in Gyr. */
 export function formatAge(myr: number): string {
-  const units = StringManager.getInstance().getUnits();
+  const units = StringManager.getInstance().getUnitStrings();
   return myr < 1000
     ? valueWithUnits(formatSignificant(myr, FORMATTERS_SETTINGS.FORMAT_AGE_DIGITS), units.myrStringProperty.value)
     : valueWithUnits(
@@ -77,7 +77,7 @@ export function formatAge(myr: number): string {
 /** The unit StringProperties a formatter reads, for DerivedProperty dependencies. */
 export function unitDependencies(): TReadOnlyProperty<string>[] {
   const strings = StringManager.getInstance();
-  const units = strings.getUnits();
+  const units = strings.getUnitStrings();
   return [
     units.valueUnitsPatternStringProperty,
     units.kelvinStringProperty,
