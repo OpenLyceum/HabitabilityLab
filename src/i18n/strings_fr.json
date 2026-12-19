@@ -7,108 +7,6 @@
     "agingStar": "Étoile vieillissante",
     "escape": "Échappement"
   },
-  "a11y": {
-    "energyBalance": {
-      "screenSummary": {
-        "playArea": "La zone de jeu montre une étoile et une planète, des flèches pour la lumière qu'elle absorbe, celle qu'elle réfléchit et l'infrarouge qu'elle émet, des barres qui comparent l'énergie absorbée et l'énergie émise, et un graphique de la température de la planète au fil du temps.",
-        "controlArea": "La zone de contrôle contient des planètes prédéfinies, des curseurs pour la luminosité de l'étoile, la distance de la planète et son albédo, le choix de la répartition de la chaleur, les commandes de temps et un bouton Tout réinitialiser.",
-        "interactionHint": "Choisissez une planète ou déplacez un curseur, puis regardez la température se stabiliser."
-      },
-      "currentDetailsPattern": "La planète reçoit {{starlight}} fois la lumière stellaire reçue par la Terre. Sa température est de {{temperature}} kelvins et elle {{trend}}. Sa température d'équilibre est de {{equilibrium}} kelvins.",
-      "warming": "se réchauffe",
-      "cooling": "se refroidit",
-      "balanced": "est à l'équilibre",
-      "controls": {
-        "planet": "Planète prédéfinie",
-        "distance": "Distance à l'étoile",
-        "jump": "Aller à l'équilibre",
-        "explanation": "Explication du bilan énergétique",
-        "heatSpread": "Répartition de la chaleur"
-      },
-      "responses": {
-        "jumpedToEquilibriumPattern": "La température a atteint l'équilibre à {{temperature}} kelvins."
-      }
-    },
-    "greenhouse": {
-      "screenSummary": {
-        "playArea": "La zone de jeu montre une atmosphère schématique où la lumière solaire entre et l'infrarouge sort, et le diagramme de phases de l'eau avec la surface de la planète représentée par un point.",
-        "controlArea": "La zone de contrôle contient des planètes prédéfinies, des curseurs pour la lumière stellaire, l'albédo, l'intensité de l'effet de serre et la pression en surface, et un bouton Tout réinitialiser.",
-        "interactionHint": "Modifiez l'intensité de l'effet de serre et la pression pour trouver des conditions où l'eau est liquide."
-      },
-      "currentDetailsPattern": "Température de la roche nue {{bare}} kelvins, température de surface {{surface}} kelvins à {{pressure}} bar. {{verdict}}",
-      "controls": {
-        "planet": "Planète prédéfinie",
-        "explanation": "Explication de l'effet de serre et de l'eau"
-      },
-      "responses": {
-        "waterPhasePattern": "À {{temperature}} kelvins : {{verdict}}"
-      }
-    },
-    "zoneEdges": {
-      "screenSummary": {
-        "playArea": "La zone de jeu montre un diagramme de la lumière stellaire reçue en fonction de la température de l'étoile, avec les bandes de la zone habitable et des planètes réelles, une vue de dessus de l'étoile choisie avec sa zone à l'échelle, et une fiche d'information sur la planète sélectionnée.",
-        "controlArea": "La zone de contrôle contient le choix de l'étoile, un curseur de température stellaire, la masse de planète utilisée pour la limite intérieure, une case pour toute la population de l'archive, et un bouton Tout réinitialiser.",
-        "interactionHint": "Choisissez une étoile, puis sélectionnez ses planètes pour voir où elles se situent."
-      },
-      "currentDetailsPattern": "Étoile à {{temperature}} kelvins. La zone conservatrice va de {{inner}} à {{outer}} UA. {{planet}}",
-      "planetDetailsPattern": "{{name}} reçoit {{starlight}} fois la lumière stellaire reçue par la Terre : {{status}}.",
-      "controls": {
-        "system": "Étoile",
-        "planets": "Planète",
-        "planetMass": "Masse de la planète pour la limite intérieure",
-        "explanation": "Explication des limites de la zone habitable"
-      },
-      "responses": {
-        "archiveShown": "Toutes les planètes de l'archive de moins de 2 rayons terrestres affichées.",
-        "archiveHidden": "Planètes de l'archive masquées."
-      }
-    },
-    "agingStar": {
-      "screenSummary": {
-        "playArea": "La zone de jeu montre une vue de dessus de l'étoile avec sa zone habitable et l'orbite de la planète, le trajet de l'étoile dans un diagramme HR, et une frise de la luminosité de l'étoile avec la situation de la planète par rapport à la zone.",
-        "controlArea": "La zone de contrôle contient des couples étoile-planète prédéfinis, la masse de l'étoile, la distance initiale de la planète, la durée pour la zone continûment habitable, un agrandissement, les commandes de temps et un bouton Tout réinitialiser.",
-        "interactionHint": "Faites défiler la vie de l'étoile et regardez la zone habitable passer devant la planète."
-      },
-      "currentDetailsPattern": "Âge {{age}}. Stade de l'étoile : {{stage}}, avec {{luminosity}} fois la luminosité du Soleil. Planète à {{distance}} UA : {{status}}.",
-      "controls": {
-        "preset": "Couple étoile-planète prédéfini",
-        "starMass": "Masse de l'étoile",
-        "age": "Âge de l'étoile",
-        "chzDuration": "Durée pour la zone continûment habitable",
-        "explanation": "Explication de l'étoile vieillissante"
-      },
-      "responses": {
-        "zoomOn": "Vue agrandie sur les stades tardifs de la vie de l'étoile.",
-        "zoomOff": "Affichage de toute la vie de l'étoile."
-      }
-    },
-    "escape": {
-      "screenSummary": {
-        "playArea": "Dans la vue des molécules, la zone de jeu montre des molécules qui s'élèvent de la surface d'une planète et retombent ou s'échappent, la distribution des vitesses du gaz avec la vitesse de libération, et des valeurs. Dans la vue du rivage cosmique, elle montre la vitesse de libération en fonction de la lumière stellaire pour les corps du Système solaire et les exoplanètes, avec la ligne de séparation.",
-        "controlArea": "La zone de contrôle contient le choix de la vue, des corps prédéfinis, le gaz, des curseurs pour la vitesse de libération et la température, et un bouton Tout réinitialiser.",
-        "interactionHint": "Choisissez un corps et un gaz, puis augmentez la température ou diminuez la vitesse de libération jusqu'à ce que le gaz s'échappe."
-      },
-      "currentDetailsPattern": "{{gas}} à {{temperature}} kelvins avec une vitesse de libération de {{escapeSpeed}} kilomètres par seconde : la vitesse de libération vaut {{ratio}} fois la vitesse typique. {{verdict}}",
-      "shorelineDetails": "La vue du rivage cosmique est affichée.",
-      "controls": {
-        "view": "Vue",
-        "body": "Corps prédéfini",
-        "gas": "Gaz",
-        "explanation": "Explication de l'échappement atmosphérique"
-      },
-      "responses": {
-        "gasRetainedPattern": "{{gas}} est retenu pendant des milliards d'années.",
-        "gasLostPattern": "{{gas}} fuit peu à peu.",
-        "exoplanetsShown": "Exoplanètes de masse et de rayon mesurés affichées.",
-        "exoplanetsHidden": "Exoplanètes masquées."
-      }
-    }
-  },
-  "preferences": {
-    "title": "Simulation",
-    "showEquations": "Afficher les équations",
-    "showEquationsHelp": "Afficher les équations derrière les valeurs."
-  },
   "units": {
     "valueUnitsPattern": "{{value}} {{units}}",
     "kelvin": "K",
@@ -385,5 +283,107 @@
     "explanation2": "Règle pratique : un gaz reste des milliards d'années si la vitesse de libération dépasse six fois sa vitesse typique v<sub>qm</sub>. Avec la haute atmosphère chaude de la Terre (environ 1000 K), la Terre garde l'azote, l'oxygène et l'eau, mais perd l'hydrogène et l'hélium.",
     "explanation3": "L'échappement thermique n'est pas la seule façon de perdre de l'air : le vent solaire et la chimie de la haute atmosphère ont arraché la plus grande partie de celui de Mars. Le <b>rivage cosmique</b> (Zahnle et Catling 2017) résume tout cela à partir des observations : les corps qui ont une atmosphère sont ceux dont la vitesse de libération est grande pour la lumière qu'ils reçoivent ; la ligne de séparation suit S ∝ v<sub>lib</sub><sup>4</sup>.",
     "explanation4": "Ici, la ligne est tracée à vue à travers le Système solaire, comme dans l'article original. Le JWST ne trouve pas d'atmosphère épaisse sur TRAPPIST-1 b et c, bien qu'elles se trouvent au-dessus : le fort rayonnement X et ultraviolet des naines rouges remonte probablement la ligne pour leurs planètes."
+  },
+  "a11y": {
+    "energyBalance": {
+      "screenSummary": {
+        "playArea": "La zone de jeu montre une étoile et une planète, des flèches pour la lumière qu'elle absorbe, celle qu'elle réfléchit et l'infrarouge qu'elle émet, des barres qui comparent l'énergie absorbée et l'énergie émise, et un graphique de la température de la planète au fil du temps.",
+        "controlArea": "La zone de contrôle contient des planètes prédéfinies, des curseurs pour la luminosité de l'étoile, la distance de la planète et son albédo, le choix de la répartition de la chaleur, les commandes de temps et un bouton Tout réinitialiser.",
+        "interactionHint": "Choisissez une planète ou déplacez un curseur, puis regardez la température se stabiliser."
+      },
+      "currentDetailsPattern": "La planète reçoit {{starlight}} fois la lumière stellaire reçue par la Terre. Sa température est de {{temperature}} kelvins et elle {{trend}}. Sa température d'équilibre est de {{equilibrium}} kelvins.",
+      "warming": "se réchauffe",
+      "cooling": "se refroidit",
+      "balanced": "est à l'équilibre",
+      "controls": {
+        "planet": "Planète prédéfinie",
+        "distance": "Distance à l'étoile",
+        "jump": "Aller à l'équilibre",
+        "explanation": "Explication du bilan énergétique",
+        "heatSpread": "Répartition de la chaleur"
+      },
+      "responses": {
+        "jumpedToEquilibriumPattern": "La température a atteint l'équilibre à {{temperature}} kelvins."
+      }
+    },
+    "greenhouse": {
+      "screenSummary": {
+        "playArea": "La zone de jeu montre une atmosphère schématique où la lumière solaire entre et l'infrarouge sort, et le diagramme de phases de l'eau avec la surface de la planète représentée par un point.",
+        "controlArea": "La zone de contrôle contient des planètes prédéfinies, des curseurs pour la lumière stellaire, l'albédo, l'intensité de l'effet de serre et la pression en surface, et un bouton Tout réinitialiser.",
+        "interactionHint": "Modifiez l'intensité de l'effet de serre et la pression pour trouver des conditions où l'eau est liquide."
+      },
+      "currentDetailsPattern": "Température de la roche nue {{bare}} kelvins, température de surface {{surface}} kelvins à {{pressure}} bar. {{verdict}}",
+      "controls": {
+        "planet": "Planète prédéfinie",
+        "explanation": "Explication de l'effet de serre et de l'eau"
+      },
+      "responses": {
+        "waterPhasePattern": "À {{temperature}} kelvins : {{verdict}}"
+      }
+    },
+    "zoneEdges": {
+      "screenSummary": {
+        "playArea": "La zone de jeu montre un diagramme de la lumière stellaire reçue en fonction de la température de l'étoile, avec les bandes de la zone habitable et des planètes réelles, une vue de dessus de l'étoile choisie avec sa zone à l'échelle, et une fiche d'information sur la planète sélectionnée.",
+        "controlArea": "La zone de contrôle contient le choix de l'étoile, un curseur de température stellaire, la masse de planète utilisée pour la limite intérieure, une case pour toute la population de l'archive, et un bouton Tout réinitialiser.",
+        "interactionHint": "Choisissez une étoile, puis sélectionnez ses planètes pour voir où elles se situent."
+      },
+      "currentDetailsPattern": "Étoile à {{temperature}} kelvins. La zone conservatrice va de {{inner}} à {{outer}} UA. {{planet}}",
+      "planetDetailsPattern": "{{name}} reçoit {{starlight}} fois la lumière stellaire reçue par la Terre : {{status}}.",
+      "controls": {
+        "system": "Étoile",
+        "planets": "Planète",
+        "planetMass": "Masse de la planète pour la limite intérieure",
+        "explanation": "Explication des limites de la zone habitable"
+      },
+      "responses": {
+        "archiveShown": "Toutes les planètes de l'archive de moins de 2 rayons terrestres affichées.",
+        "archiveHidden": "Planètes de l'archive masquées."
+      }
+    },
+    "agingStar": {
+      "screenSummary": {
+        "playArea": "La zone de jeu montre une vue de dessus de l'étoile avec sa zone habitable et l'orbite de la planète, le trajet de l'étoile dans un diagramme HR, et une frise de la luminosité de l'étoile avec la situation de la planète par rapport à la zone.",
+        "controlArea": "La zone de contrôle contient des couples étoile-planète prédéfinis, la masse de l'étoile, la distance initiale de la planète, la durée pour la zone continûment habitable, un agrandissement, les commandes de temps et un bouton Tout réinitialiser.",
+        "interactionHint": "Faites défiler la vie de l'étoile et regardez la zone habitable passer devant la planète."
+      },
+      "currentDetailsPattern": "Âge {{age}}. Stade de l'étoile : {{stage}}, avec {{luminosity}} fois la luminosité du Soleil. Planète à {{distance}} UA : {{status}}.",
+      "controls": {
+        "preset": "Couple étoile-planète prédéfini",
+        "starMass": "Masse de l'étoile",
+        "age": "Âge de l'étoile",
+        "chzDuration": "Durée pour la zone continûment habitable",
+        "explanation": "Explication de l'étoile vieillissante"
+      },
+      "responses": {
+        "zoomOn": "Vue agrandie sur les stades tardifs de la vie de l'étoile.",
+        "zoomOff": "Affichage de toute la vie de l'étoile."
+      }
+    },
+    "escape": {
+      "screenSummary": {
+        "playArea": "Dans la vue des molécules, la zone de jeu montre des molécules qui s'élèvent de la surface d'une planète et retombent ou s'échappent, la distribution des vitesses du gaz avec la vitesse de libération, et des valeurs. Dans la vue du rivage cosmique, elle montre la vitesse de libération en fonction de la lumière stellaire pour les corps du Système solaire et les exoplanètes, avec la ligne de séparation.",
+        "controlArea": "La zone de contrôle contient le choix de la vue, des corps prédéfinis, le gaz, des curseurs pour la vitesse de libération et la température, et un bouton Tout réinitialiser.",
+        "interactionHint": "Choisissez un corps et un gaz, puis augmentez la température ou diminuez la vitesse de libération jusqu'à ce que le gaz s'échappe."
+      },
+      "currentDetailsPattern": "{{gas}} à {{temperature}} kelvins avec une vitesse de libération de {{escapeSpeed}} kilomètres par seconde : la vitesse de libération vaut {{ratio}} fois la vitesse typique. {{verdict}}",
+      "shorelineDetails": "La vue du rivage cosmique est affichée.",
+      "controls": {
+        "view": "Vue",
+        "body": "Corps prédéfini",
+        "gas": "Gaz",
+        "explanation": "Explication de l'échappement atmosphérique"
+      },
+      "responses": {
+        "gasRetainedPattern": "{{gas}} est retenu pendant des milliards d'années.",
+        "gasLostPattern": "{{gas}} fuit peu à peu.",
+        "exoplanetsShown": "Exoplanètes de masse et de rayon mesurés affichées.",
+        "exoplanetsHidden": "Exoplanètes masquées."
+      }
+    }
+  },
+  "preferences": {
+    "title": "Simulation",
+    "showEquations": "Afficher les équations",
+    "showEquationsHelp": "Afficher les équations derrière les valeurs."
   }
 }

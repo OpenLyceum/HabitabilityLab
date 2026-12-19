@@ -11,6 +11,7 @@ import { MOLECULES_NODE_SETTINGS } from "../../HabitabilityLabConstants.js";
 
 import { Multilink } from "scenerystack/axon";
 import { Shape } from "scenerystack/kite";
+import { StringUtils } from "scenerystack/phetcommon";
 import { Circle, LinearGradient, Node, Path, Rectangle, Text } from "scenerystack/scenery";
 import { formatSignificant } from "../../common/view/chartUtils.js";
 import HabitabilityLabColors from "../../HabitabilityLabColors.js";
@@ -109,7 +110,7 @@ export class MoleculesNode extends Node {
     });
     const escapedText = new Text("", { font: FONTS.LABEL, fill: HabitabilityLabColors.escapingColorProperty });
     Multilink.multilink([model.escapedCountProperty, strings.escapedPatternStringProperty], (count, pattern) => {
-      escapedText.string = pattern.replace("{{count}}", String(count));
+      escapedText.string = StringUtils.fillIn(pattern, { count });
       escapedText.left = MOLECULES_NODE_SETTINGS.LEFT_LEFT;
       escapedText.centerY = groundTop + GROUND_HEIGHT / 2;
     });

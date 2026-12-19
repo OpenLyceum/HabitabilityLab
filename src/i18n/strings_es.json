@@ -7,108 +7,6 @@
     "agingStar": "Estrella que envejece",
     "escape": "Escape"
   },
-  "a11y": {
-    "energyBalance": {
-      "screenSummary": {
-        "playArea": "El área de juego muestra una estrella y un planeta, flechas para la luz que absorbe, la que refleja y el infrarrojo que emite, barras que comparan la energía absorbida con la emitida, y una gráfica de la temperatura del planeta a lo largo del tiempo.",
-        "controlArea": "El área de control tiene planetas predefinidos, deslizadores para el brillo de la estrella, la distancia del planeta y su albedo, la elección de cómo se reparte el calor, los controles de tiempo y un botón Restablecer todo.",
-        "interactionHint": "Elige un planeta o mueve un deslizador y observa cómo se estabiliza la temperatura."
-      },
-      "currentDetailsPattern": "El planeta recibe {{starlight}} veces la luz estelar que recibe la Tierra. Su temperatura es de {{temperature}} kelvin y se está {{trend}}. Su temperatura de equilibrio es de {{equilibrium}} kelvin.",
-      "warming": "calentando",
-      "cooling": "enfriando",
-      "balanced": "manteniendo en equilibrio",
-      "controls": {
-        "planet": "Planeta predefinido",
-        "distance": "Distancia a la estrella",
-        "jump": "Ir al equilibrio",
-        "explanation": "Explicación del balance energético",
-        "heatSpread": "Cómo se reparte el calor"
-      },
-      "responses": {
-        "jumpedToEquilibriumPattern": "La temperatura saltó al equilibrio a {{temperature}} kelvin."
-      }
-    },
-    "greenhouse": {
-      "screenSummary": {
-        "playArea": "El área de juego muestra una atmósfera esquemática donde entra la luz solar y sale el infrarrojo, y el diagrama de fases del agua con la superficie del planeta como un punto.",
-        "controlArea": "El área de control tiene planetas predefinidos, deslizadores para la luz estelar, el albedo, la intensidad del efecto invernadero y la presión en la superficie, y un botón Restablecer todo.",
-        "interactionHint": "Cambia la intensidad del efecto invernadero y la presión para encontrar condiciones con agua líquida."
-      },
-      "currentDetailsPattern": "Temperatura de la roca desnuda {{bare}} kelvin, temperatura de la superficie {{surface}} kelvin a {{pressure}} bar. {{verdict}}",
-      "controls": {
-        "planet": "Planeta predefinido",
-        "explanation": "Explicación del efecto invernadero y el agua"
-      },
-      "responses": {
-        "waterPhasePattern": "A {{temperature}} kelvin: {{verdict}}"
-      }
-    },
-    "zoneEdges": {
-      "screenSummary": {
-        "playArea": "El área de juego muestra un diagrama de la luz estelar recibida frente a la temperatura de la estrella, con las bandas de la zona habitable y planetas reales, una vista desde arriba de la estrella elegida con su zona a escala, y una ficha del planeta seleccionado.",
-        "controlArea": "El área de control tiene la elección de estrella, un deslizador de temperatura estelar, la masa del planeta usada para el límite interior, una casilla para toda la población del archivo, y un botón Restablecer todo.",
-        "interactionHint": "Elige una estrella y luego selecciona sus planetas para ver dónde quedan."
-      },
-      "currentDetailsPattern": "Estrella a {{temperature}} kelvin. La zona conservadora va de {{inner}} a {{outer}} UA. {{planet}}",
-      "planetDetailsPattern": "{{name}} recibe {{starlight}} veces la luz estelar que recibe la Tierra: {{status}}.",
-      "controls": {
-        "system": "Estrella",
-        "planets": "Planeta",
-        "planetMass": "Masa del planeta para el límite interior",
-        "explanation": "Explicación de los límites de la zona habitable"
-      },
-      "responses": {
-        "archiveShown": "Se muestran todos los planetas del archivo de menos de 2 radios terrestres.",
-        "archiveHidden": "Planetas del archivo ocultos."
-      }
-    },
-    "agingStar": {
-      "screenSummary": {
-        "playArea": "El área de juego muestra una vista desde arriba de la estrella con su zona habitable y la órbita del planeta, la trayectoria de la estrella en un diagrama HR, y una línea de tiempo de la luminosidad de la estrella con la situación del planeta respecto a la zona.",
-        "controlArea": "El área de control tiene pares estrella-planeta predefinidos, la masa de la estrella, la distancia inicial del planeta, la duración para la zona continuamente habitable, una ampliación, los controles de tiempo y un botón Restablecer todo.",
-        "interactionHint": "Reproduce la vida de la estrella y observa cómo la zona habitable pasa por el planeta."
-      },
-      "currentDetailsPattern": "Edad {{age}}. Etapa de la estrella: {{stage}}, con {{luminosity}} veces la luminosidad del Sol. Planeta a {{distance}} UA: {{status}}.",
-      "controls": {
-        "preset": "Par estrella-planeta predefinido",
-        "starMass": "Masa de la estrella",
-        "age": "Edad de la estrella",
-        "chzDuration": "Duración para la zona continuamente habitable",
-        "explanation": "Explicación de la estrella que envejece"
-      },
-      "responses": {
-        "zoomOn": "Vista ampliada de las etapas finales de la vida de la estrella.",
-        "zoomOff": "Se muestra toda la vida de la estrella."
-      }
-    },
-    "escape": {
-      "screenSummary": {
-        "playArea": "En la vista de moléculas, el área de juego muestra moléculas que suben desde la superficie de un planeta y vuelven a caer o escapan, la distribución de velocidades del gas con la velocidad de escape marcada, y valores. En la vista de la costa cósmica muestra la velocidad de escape frente a la luz estelar para cuerpos del Sistema Solar y exoplanetas, con la línea divisoria.",
-        "controlArea": "El área de control tiene la elección de vista, cuerpos predefinidos, el gas, deslizadores para la velocidad de escape y la temperatura, y un botón Restablecer todo.",
-        "interactionHint": "Elige un cuerpo y un gas, y luego sube la temperatura o baja la velocidad de escape hasta que el gas escape."
-      },
-      "currentDetailsPattern": "{{gas}} a {{temperature}} kelvin con una velocidad de escape de {{escapeSpeed}} kilómetros por segundo: la velocidad de escape es {{ratio}} veces la velocidad típica. {{verdict}}",
-      "shorelineDetails": "Se muestra la vista de la costa cósmica.",
-      "controls": {
-        "view": "Vista",
-        "body": "Cuerpo predefinido",
-        "gas": "Gas",
-        "explanation": "Explicación del escape atmosférico"
-      },
-      "responses": {
-        "gasRetainedPattern": "{{gas}} se retiene durante miles de millones de años.",
-        "gasLostPattern": "{{gas}} se escapa poco a poco.",
-        "exoplanetsShown": "Se muestran los exoplanetas con masa y radio medidos.",
-        "exoplanetsHidden": "Exoplanetas ocultos."
-      }
-    }
-  },
-  "preferences": {
-    "title": "Simulación",
-    "showEquations": "Mostrar las ecuaciones",
-    "showEquationsHelp": "Mostrar las ecuaciones detrás de los valores."
-  },
   "units": {
     "valueUnitsPattern": "{{value}} {{units}}",
     "kelvin": "K",
@@ -385,5 +283,107 @@
     "explanation2": "Regla práctica: un gas se queda durante miles de millones de años si la velocidad de escape es más de seis veces su velocidad típica v<sub>cm</sub>. Con la alta atmósfera caliente de la Tierra (unos 1000 K), la Tierra conserva el nitrógeno, el oxígeno y el agua, pero pierde el hidrógeno y el helio.",
     "explanation3": "El escape térmico no es la única forma de perder aire: el viento solar y la química de la alta atmósfera arrancaron la mayor parte del de Marte. La <b>costa cósmica</b> (Zahnle y Catling 2017) lo resume todo a partir de las observaciones: los cuerpos con atmósfera están donde la velocidad de escape es alta para la luz que reciben; la línea divisoria sigue S ∝ v<sub>esc</sub><sup>4</sup>.",
     "explanation4": "Aquí la línea se traza a ojo a través del Sistema Solar, como en el artículo original. El JWST no encuentra una atmósfera densa en TRAPPIST-1 b y c, aunque están por encima de ella: la intensa luz de rayos X y ultravioleta de las enanas rojas probablemente sube la línea para sus planetas."
+  },
+  "a11y": {
+    "energyBalance": {
+      "screenSummary": {
+        "playArea": "El área de juego muestra una estrella y un planeta, flechas para la luz que absorbe, la que refleja y el infrarrojo que emite, barras que comparan la energía absorbida con la emitida, y una gráfica de la temperatura del planeta a lo largo del tiempo.",
+        "controlArea": "El área de control tiene planetas predefinidos, deslizadores para el brillo de la estrella, la distancia del planeta y su albedo, la elección de cómo se reparte el calor, los controles de tiempo y un botón Restablecer todo.",
+        "interactionHint": "Elige un planeta o mueve un deslizador y observa cómo se estabiliza la temperatura."
+      },
+      "currentDetailsPattern": "El planeta recibe {{starlight}} veces la luz estelar que recibe la Tierra. Su temperatura es de {{temperature}} kelvin y se está {{trend}}. Su temperatura de equilibrio es de {{equilibrium}} kelvin.",
+      "warming": "calentando",
+      "cooling": "enfriando",
+      "balanced": "manteniendo en equilibrio",
+      "controls": {
+        "planet": "Planeta predefinido",
+        "distance": "Distancia a la estrella",
+        "jump": "Ir al equilibrio",
+        "explanation": "Explicación del balance energético",
+        "heatSpread": "Cómo se reparte el calor"
+      },
+      "responses": {
+        "jumpedToEquilibriumPattern": "La temperatura saltó al equilibrio a {{temperature}} kelvin."
+      }
+    },
+    "greenhouse": {
+      "screenSummary": {
+        "playArea": "El área de juego muestra una atmósfera esquemática donde entra la luz solar y sale el infrarrojo, y el diagrama de fases del agua con la superficie del planeta como un punto.",
+        "controlArea": "El área de control tiene planetas predefinidos, deslizadores para la luz estelar, el albedo, la intensidad del efecto invernadero y la presión en la superficie, y un botón Restablecer todo.",
+        "interactionHint": "Cambia la intensidad del efecto invernadero y la presión para encontrar condiciones con agua líquida."
+      },
+      "currentDetailsPattern": "Temperatura de la roca desnuda {{bare}} kelvin, temperatura de la superficie {{surface}} kelvin a {{pressure}} bar. {{verdict}}",
+      "controls": {
+        "planet": "Planeta predefinido",
+        "explanation": "Explicación del efecto invernadero y el agua"
+      },
+      "responses": {
+        "waterPhasePattern": "A {{temperature}} kelvin: {{verdict}}"
+      }
+    },
+    "zoneEdges": {
+      "screenSummary": {
+        "playArea": "El área de juego muestra un diagrama de la luz estelar recibida frente a la temperatura de la estrella, con las bandas de la zona habitable y planetas reales, una vista desde arriba de la estrella elegida con su zona a escala, y una ficha del planeta seleccionado.",
+        "controlArea": "El área de control tiene la elección de estrella, un deslizador de temperatura estelar, la masa del planeta usada para el límite interior, una casilla para toda la población del archivo, y un botón Restablecer todo.",
+        "interactionHint": "Elige una estrella y luego selecciona sus planetas para ver dónde quedan."
+      },
+      "currentDetailsPattern": "Estrella a {{temperature}} kelvin. La zona conservadora va de {{inner}} a {{outer}} UA. {{planet}}",
+      "planetDetailsPattern": "{{name}} recibe {{starlight}} veces la luz estelar que recibe la Tierra: {{status}}.",
+      "controls": {
+        "system": "Estrella",
+        "planets": "Planeta",
+        "planetMass": "Masa del planeta para el límite interior",
+        "explanation": "Explicación de los límites de la zona habitable"
+      },
+      "responses": {
+        "archiveShown": "Se muestran todos los planetas del archivo de menos de 2 radios terrestres.",
+        "archiveHidden": "Planetas del archivo ocultos."
+      }
+    },
+    "agingStar": {
+      "screenSummary": {
+        "playArea": "El área de juego muestra una vista desde arriba de la estrella con su zona habitable y la órbita del planeta, la trayectoria de la estrella en un diagrama HR, y una línea de tiempo de la luminosidad de la estrella con la situación del planeta respecto a la zona.",
+        "controlArea": "El área de control tiene pares estrella-planeta predefinidos, la masa de la estrella, la distancia inicial del planeta, la duración para la zona continuamente habitable, una ampliación, los controles de tiempo y un botón Restablecer todo.",
+        "interactionHint": "Reproduce la vida de la estrella y observa cómo la zona habitable pasa por el planeta."
+      },
+      "currentDetailsPattern": "Edad {{age}}. Etapa de la estrella: {{stage}}, con {{luminosity}} veces la luminosidad del Sol. Planeta a {{distance}} UA: {{status}}.",
+      "controls": {
+        "preset": "Par estrella-planeta predefinido",
+        "starMass": "Masa de la estrella",
+        "age": "Edad de la estrella",
+        "chzDuration": "Duración para la zona continuamente habitable",
+        "explanation": "Explicación de la estrella que envejece"
+      },
+      "responses": {
+        "zoomOn": "Vista ampliada de las etapas finales de la vida de la estrella.",
+        "zoomOff": "Se muestra toda la vida de la estrella."
+      }
+    },
+    "escape": {
+      "screenSummary": {
+        "playArea": "En la vista de moléculas, el área de juego muestra moléculas que suben desde la superficie de un planeta y vuelven a caer o escapan, la distribución de velocidades del gas con la velocidad de escape marcada, y valores. En la vista de la costa cósmica muestra la velocidad de escape frente a la luz estelar para cuerpos del Sistema Solar y exoplanetas, con la línea divisoria.",
+        "controlArea": "El área de control tiene la elección de vista, cuerpos predefinidos, el gas, deslizadores para la velocidad de escape y la temperatura, y un botón Restablecer todo.",
+        "interactionHint": "Elige un cuerpo y un gas, y luego sube la temperatura o baja la velocidad de escape hasta que el gas escape."
+      },
+      "currentDetailsPattern": "{{gas}} a {{temperature}} kelvin con una velocidad de escape de {{escapeSpeed}} kilómetros por segundo: la velocidad de escape es {{ratio}} veces la velocidad típica. {{verdict}}",
+      "shorelineDetails": "Se muestra la vista de la costa cósmica.",
+      "controls": {
+        "view": "Vista",
+        "body": "Cuerpo predefinido",
+        "gas": "Gas",
+        "explanation": "Explicación del escape atmosférico"
+      },
+      "responses": {
+        "gasRetainedPattern": "{{gas}} se retiene durante miles de millones de años.",
+        "gasLostPattern": "{{gas}} se escapa poco a poco.",
+        "exoplanetsShown": "Se muestran los exoplanetas con masa y radio medidos.",
+        "exoplanetsHidden": "Exoplanetas ocultos."
+      }
+    }
+  },
+  "preferences": {
+    "title": "Simulación",
+    "showEquations": "Mostrar las ecuaciones",
+    "showEquationsHelp": "Mostrar las ecuaciones detrás de los valores."
   }
 }
