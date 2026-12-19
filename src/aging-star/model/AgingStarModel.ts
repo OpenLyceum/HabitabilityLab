@@ -53,14 +53,7 @@ import { computeHistory, continuouslyHabitableZone, type PlanetHistory, rowIndex
 export type { HistoryRow, PlanetHistory } from "./agingStarHistory.js";
 
 export type AgingPreset =
-  | "sunVenus"
-  | "sunEarth"
-  | "sunMars"
-  | "redDwarf"
-  | "kepler442"
-  | "kepler452"
-  | "aStar"
-  | "custom";
+  "sunVenus" | "sunEarth" | "sunMars" | "redDwarf" | "kepler442" | "kepler452" | "aStar" | "custom";
 
 /** Star mass (M☉, snapped to the catalog) and the planet's starting distance (AU) of each preset. */
 const AGING_PRESET_VALUES: Record<Exclude<AgingPreset, "custom">, { mass: number; distance: number }> = {
