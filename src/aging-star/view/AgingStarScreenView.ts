@@ -87,7 +87,7 @@ export class AgingStarScreenView extends ScreenView {
 
     const stringManager = StringManager.getInstance();
     const strings = stringManager.getAgingStarStrings();
-    const units = stringManager.getUnits();
+    const units = stringManager.getUnitStrings();
     const a11y = stringManager.getAgingStarA11yStrings();
     const bounds = this.layoutBounds;
     const listParent = new Node();

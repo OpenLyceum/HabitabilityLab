@@ -109,7 +109,7 @@ export class ZoneEdgesScreenView extends ScreenView {
 
     const stringManager = StringManager.getInstance();
     const strings = stringManager.getZoneEdgesStrings();
-    const units = stringManager.getUnits();
+    const units = stringManager.getUnitStrings();
     const a11y = stringManager.getZoneEdgesA11yStrings();
     const bounds = this.layoutBounds;
     const listParent = new Node();
@@ -332,26 +332,25 @@ export class ZoneEdgesScreenView extends ScreenView {
         cardStatus.fill = zoneStatusColor(status);
         const source = strings[massSourceKey(planet)].value;
         const lines = [
-          strings.starlightPatternStringProperty.value.replace("{{value}}", formatStarlight(planet.insolation)),
-          strings.orbitPatternStringProperty.value.replace("{{value}}", formatAU(planet.distance)),
-          strings.radiusPatternStringProperty.value.replace(
-            "{{value}}",
-            valueWithUnits(
+          StringUtils.fillIn(strings.starlightPatternStringProperty.value, {
+            value: formatStarlight(planet.insolation),
+          }),
+          StringUtils.fillIn(strings.orbitPatternStringProperty.value, { value: formatAU(planet.distance) }),
+          StringUtils.fillIn(strings.radiusPatternStringProperty.value, {
+            value: valueWithUnits(
               `${limitSymbol(planet.radiusLimit)}${formatSignificant(planet.radius, ZONE_EDGES_SCREEN_VIEW_SETTINGS.RADIUS_FORMAT_SIGNIFICANT_DIGITS)}`,
               units.earthRadiiStringProperty.value,
             ),
-          ),
+          }),
           planet.mass === null
             ? strings.massUnknownStringProperty.value
-            : strings.massPatternStringProperty.value
-                .replace(
-                  "{{value}}",
-                  valueWithUnits(
-                    `${massPrefix(planet)}${formatSignificant(planet.mass, ZONE_EDGES_SCREEN_VIEW_SETTINGS.MASS_FORMAT_SIGNIFICANT_DIGITS)}`,
-                    units.earthMassesStringProperty.value,
-                  ),
-                )
-                .replace("{{source}}", source),
+            : StringUtils.fillIn(strings.massPatternStringProperty.value, {
+                value: valueWithUnits(
+                  `${massPrefix(planet)}${formatSignificant(planet.mass, ZONE_EDGES_SCREEN_VIEW_SETTINGS.MASS_FORMAT_SIGNIFICANT_DIGITS)}`,
+                  units.earthMassesStringProperty.value,
+                ),
+                source,
+              }),
         ];
         cardLines.string = lines.join("<br>");
       },

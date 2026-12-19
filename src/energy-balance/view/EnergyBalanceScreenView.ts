@@ -79,7 +79,7 @@ export class EnergyBalanceScreenView extends ScreenView {
     const stringManager = StringManager.getInstance();
     const strings = stringManager.getEnergyBalanceStrings();
     const common = stringManager.getCommonStrings();
-    const units = stringManager.getUnits();
+    const units = stringManager.getUnitStrings();
     const a11y = stringManager.getEnergyBalanceA11yStrings();
     const bounds = this.layoutBounds;
 
@@ -216,7 +216,7 @@ export class EnergyBalanceScreenView extends ScreenView {
           const gap = (model.measuredTemperatureProperty.value ?? 0) - model.equilibriumTemperatureProperty.value;
           const pattern =
             gap >= 0 ? strings.gapPatternStringProperty.value : strings.gapColderPatternStringProperty.value;
-          return pattern.replace("{{value}}", formatKelvin(Math.abs(gap)));
+          return StringUtils.fillIn(pattern, { value: formatKelvin(Math.abs(gap)) });
         },
       ),
       BARS_PANEL_WIDTH,

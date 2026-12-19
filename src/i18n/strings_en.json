@@ -7,108 +7,6 @@
     "agingStar": "Aging Star",
     "escape": "Escape"
   },
-  "a11y": {
-    "energyBalance": {
-      "screenSummary": {
-        "playArea": "The play area shows a star and a planet, arrows for the sunlight it absorbs, reflects and the infrared it emits, bars comparing the energy absorbed with the energy emitted, and a graph of the planet's temperature over time.",
-        "controlArea": "The control area has planet presets, sliders for the star's brightness, the planet's distance and its albedo, a choice of how the heat spreads, time controls and a Reset All button.",
-        "interactionHint": "Choose a planet or change a slider, then watch the temperature settle."
-      },
-      "currentDetailsPattern": "The planet receives {{starlight}} times Earth's starlight. Its temperature is {{temperature}} kelvin and it is {{trend}}. Its equilibrium temperature is {{equilibrium}} kelvin.",
-      "warming": "warming",
-      "cooling": "cooling",
-      "balanced": "balanced",
-      "controls": {
-        "planet": "Planet preset",
-        "distance": "Distance from the star",
-        "jump": "Jump to equilibrium",
-        "explanation": "Explanation of energy balance",
-        "heatSpread": "How the heat spreads"
-      },
-      "responses": {
-        "jumpedToEquilibriumPattern": "Temperature jumped to equilibrium at {{temperature}} kelvin."
-      }
-    },
-    "greenhouse": {
-      "screenSummary": {
-        "playArea": "The play area shows a cartoon atmosphere with sunlight coming in and infrared going out, and the phase diagram of water with the planet's surface as a dot.",
-        "controlArea": "The control area has planet presets, sliders for starlight, albedo, greenhouse strength and surface pressure, and a Reset All button.",
-        "interactionHint": "Change the greenhouse strength and the pressure to find conditions for liquid water."
-      },
-      "currentDetailsPattern": "Bare-rock temperature {{bare}} kelvin, surface temperature {{surface}} kelvin at {{pressure}} bar. {{verdict}}",
-      "controls": {
-        "planet": "Planet preset",
-        "explanation": "Explanation of the greenhouse effect and water"
-      },
-      "responses": {
-        "waterPhasePattern": "At {{temperature}} kelvin: {{verdict}}"
-      }
-    },
-    "zoneEdges": {
-      "screenSummary": {
-        "playArea": "The play area shows a diagram of starlight received against star temperature with the habitable-zone bands and real planets, a top view of the chosen star with its zone drawn to scale, and an information card for the selected planet.",
-        "controlArea": "The control area has a choice of star, a star-temperature slider, the planet mass used for the inner edge, a checkbox for the whole archive population, and a Reset All button.",
-        "interactionHint": "Choose a star, then select its planets to see where they fall."
-      },
-      "currentDetailsPattern": "Star at {{temperature}} kelvin. The conservative zone runs from {{inner}} to {{outer}} AU. {{planet}}",
-      "planetDetailsPattern": "{{name}} receives {{starlight}} times Earth's starlight: {{status}}.",
-      "controls": {
-        "system": "Star",
-        "planets": "Planet",
-        "planetMass": "Planet mass for the inner edge",
-        "explanation": "Explanation of the habitable-zone edges"
-      },
-      "responses": {
-        "archiveShown": "All archive planets under 2 Earth radii shown.",
-        "archiveHidden": "Archive planets hidden."
-      }
-    },
-    "agingStar": {
-      "screenSummary": {
-        "playArea": "The play area shows a top view of the star with its habitable zone and the planet's orbit, the star's track on an HR diagram, and a timeline of the star's luminosity with the planet's zone status.",
-        "controlArea": "The control area has star-and-planet presets, the star mass, the planet's starting distance, the duration for the continuously habitable zone, a zoom toggle, time controls and a Reset All button.",
-        "interactionHint": "Play the star's life and watch the habitable zone move past the planet."
-      },
-      "currentDetailsPattern": "Age {{age}}. The star is a {{stage}} with {{luminosity}} times the Sun's luminosity. Planet at {{distance}} AU: {{status}}.",
-      "controls": {
-        "preset": "Star and planet preset",
-        "starMass": "Star mass",
-        "age": "Age of the star",
-        "chzDuration": "Duration for the continuously habitable zone",
-        "explanation": "Explanation of the aging star"
-      },
-      "responses": {
-        "zoomOn": "Zoomed in on the late stages of the star's life.",
-        "zoomOff": "Showing the full life of the star."
-      }
-    },
-    "escape": {
-      "screenSummary": {
-        "playArea": "In the molecules view, the play area shows molecules rising from a planet's surface and falling back or escaping, the speed distribution of the gas with the escape speed marked, and readouts. In the cosmic-shoreline view it shows escape speed against starlight for Solar System bodies and exoplanets, with the dividing line.",
-        "controlArea": "The control area has the choice of view, body presets, the gas, sliders for escape speed and temperature, and a Reset All button.",
-        "interactionHint": "Pick a body and a gas, then raise the temperature or lower the escape speed until the gas escapes."
-      },
-      "currentDetailsPattern": "{{gas}} at {{temperature}} kelvin with an escape speed of {{escapeSpeed}} kilometers per second: escape speed is {{ratio}} times the typical speed. {{verdict}}",
-      "shorelineDetails": "The cosmic shoreline view is showing.",
-      "controls": {
-        "view": "View",
-        "body": "Body preset",
-        "gas": "Gas",
-        "explanation": "Explanation of atmospheric escape"
-      },
-      "responses": {
-        "gasRetainedPattern": "{{gas}} is kept for billions of years.",
-        "gasLostPattern": "{{gas}} leaks away over time.",
-        "exoplanetsShown": "Exoplanets with measured mass and radius shown.",
-        "exoplanetsHidden": "Exoplanets hidden."
-      }
-    }
-  },
-  "preferences": {
-    "title": "Simulation",
-    "showEquations": "Show equations",
-    "showEquationsHelp": "Show the equations behind the readouts."
-  },
   "units": {
     "valueUnitsPattern": "{{value}} {{units}}",
     "kelvin": "K",
@@ -385,5 +283,107 @@
     "explanation2": "A rule of thumb: a gas stays for billions of years if the escape speed is more than six times its typical speed v<sub>rms</sub>. With the hot upper atmosphere of Earth (about 1000 K), Earth keeps nitrogen, oxygen and water but loses hydrogen and helium.",
     "explanation3": "Thermal escape is not the only way to lose air: the solar wind and chemistry in the upper atmosphere stripped most of Mars's. The <b>cosmic shoreline</b> (Zahnle & Catling 2017) sums all of it up from observation: bodies with atmospheres sit where escape speed is high for the starlight they get; the dividing line runs as S ∝ v<sub>esc</sub><sup>4</sup>.",
     "explanation4": "The line here is drawn by eye through the Solar System, as in the original. JWST finds no thick atmosphere on TRAPPIST-1 b and c, although they sit above it: red dwarfs' strong X-ray and ultraviolet light probably moves the line up for their planets."
+  },
+  "a11y": {
+    "energyBalance": {
+      "screenSummary": {
+        "playArea": "The play area shows a star and a planet, arrows for the sunlight it absorbs, reflects and the infrared it emits, bars comparing the energy absorbed with the energy emitted, and a graph of the planet's temperature over time.",
+        "controlArea": "The control area has planet presets, sliders for the star's brightness, the planet's distance and its albedo, a choice of how the heat spreads, time controls and a Reset All button.",
+        "interactionHint": "Choose a planet or change a slider, then watch the temperature settle."
+      },
+      "currentDetailsPattern": "The planet receives {{starlight}} times Earth's starlight. Its temperature is {{temperature}} kelvin and it is {{trend}}. Its equilibrium temperature is {{equilibrium}} kelvin.",
+      "warming": "warming",
+      "cooling": "cooling",
+      "balanced": "balanced",
+      "controls": {
+        "planet": "Planet preset",
+        "distance": "Distance from the star",
+        "jump": "Jump to equilibrium",
+        "explanation": "Explanation of energy balance",
+        "heatSpread": "How the heat spreads"
+      },
+      "responses": {
+        "jumpedToEquilibriumPattern": "Temperature jumped to equilibrium at {{temperature}} kelvin."
+      }
+    },
+    "greenhouse": {
+      "screenSummary": {
+        "playArea": "The play area shows a cartoon atmosphere with sunlight coming in and infrared going out, and the phase diagram of water with the planet's surface as a dot.",
+        "controlArea": "The control area has planet presets, sliders for starlight, albedo, greenhouse strength and surface pressure, and a Reset All button.",
+        "interactionHint": "Change the greenhouse strength and the pressure to find conditions for liquid water."
+      },
+      "currentDetailsPattern": "Bare-rock temperature {{bare}} kelvin, surface temperature {{surface}} kelvin at {{pressure}} bar. {{verdict}}",
+      "controls": {
+        "planet": "Planet preset",
+        "explanation": "Explanation of the greenhouse effect and water"
+      },
+      "responses": {
+        "waterPhasePattern": "At {{temperature}} kelvin: {{verdict}}"
+      }
+    },
+    "zoneEdges": {
+      "screenSummary": {
+        "playArea": "The play area shows a diagram of starlight received against star temperature with the habitable-zone bands and real planets, a top view of the chosen star with its zone drawn to scale, and an information card for the selected planet.",
+        "controlArea": "The control area has a choice of star, a star-temperature slider, the planet mass used for the inner edge, a checkbox for the whole archive population, and a Reset All button.",
+        "interactionHint": "Choose a star, then select its planets to see where they fall."
+      },
+      "currentDetailsPattern": "Star at {{temperature}} kelvin. The conservative zone runs from {{inner}} to {{outer}} AU. {{planet}}",
+      "planetDetailsPattern": "{{name}} receives {{starlight}} times Earth's starlight: {{status}}.",
+      "controls": {
+        "system": "Star",
+        "planets": "Planet",
+        "planetMass": "Planet mass for the inner edge",
+        "explanation": "Explanation of the habitable-zone edges"
+      },
+      "responses": {
+        "archiveShown": "All archive planets under 2 Earth radii shown.",
+        "archiveHidden": "Archive planets hidden."
+      }
+    },
+    "agingStar": {
+      "screenSummary": {
+        "playArea": "The play area shows a top view of the star with its habitable zone and the planet's orbit, the star's track on an HR diagram, and a timeline of the star's luminosity with the planet's zone status.",
+        "controlArea": "The control area has star-and-planet presets, the star mass, the planet's starting distance, the duration for the continuously habitable zone, a zoom toggle, time controls and a Reset All button.",
+        "interactionHint": "Play the star's life and watch the habitable zone move past the planet."
+      },
+      "currentDetailsPattern": "Age {{age}}. The star is a {{stage}} with {{luminosity}} times the Sun's luminosity. Planet at {{distance}} AU: {{status}}.",
+      "controls": {
+        "preset": "Star and planet preset",
+        "starMass": "Star mass",
+        "age": "Age of the star",
+        "chzDuration": "Duration for the continuously habitable zone",
+        "explanation": "Explanation of the aging star"
+      },
+      "responses": {
+        "zoomOn": "Zoomed in on the late stages of the star's life.",
+        "zoomOff": "Showing the full life of the star."
+      }
+    },
+    "escape": {
+      "screenSummary": {
+        "playArea": "In the molecules view, the play area shows molecules rising from a planet's surface and falling back or escaping, the speed distribution of the gas with the escape speed marked, and readouts. In the cosmic-shoreline view it shows escape speed against starlight for Solar System bodies and exoplanets, with the dividing line.",
+        "controlArea": "The control area has the choice of view, body presets, the gas, sliders for escape speed and temperature, and a Reset All button.",
+        "interactionHint": "Pick a body and a gas, then raise the temperature or lower the escape speed until the gas escapes."
+      },
+      "currentDetailsPattern": "{{gas}} at {{temperature}} kelvin with an escape speed of {{escapeSpeed}} kilometers per second: escape speed is {{ratio}} times the typical speed. {{verdict}}",
+      "shorelineDetails": "The cosmic shoreline view is showing.",
+      "controls": {
+        "view": "View",
+        "body": "Body preset",
+        "gas": "Gas",
+        "explanation": "Explanation of atmospheric escape"
+      },
+      "responses": {
+        "gasRetainedPattern": "{{gas}} is kept for billions of years.",
+        "gasLostPattern": "{{gas}} leaks away over time.",
+        "exoplanetsShown": "Exoplanets with measured mass and radius shown.",
+        "exoplanetsHidden": "Exoplanets hidden."
+      }
+    }
+  },
+  "preferences": {
+    "title": "Simulation",
+    "showEquations": "Show equations",
+    "showEquationsHelp": "Show the equations behind the readouts."
   }
 }

@@ -75,7 +75,7 @@ export class EscapeScreenView extends ScreenView {
 
     const stringManager = StringManager.getInstance();
     const strings = stringManager.getEscapeStrings();
-    const units = stringManager.getUnits();
+    const units = stringManager.getUnitStrings();
     const a11y = stringManager.getEscapeA11yStrings();
     const bounds = this.layoutBounds;
     const moleculesVisibleProperty = new DerivedProperty([model.viewProperty], (view) => view === "molecules");
