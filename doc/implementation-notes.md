@@ -1,4 +1,4 @@
-# Implementation notes — Habitability Lab
+# Habitability Lab — Implementation Notes
 
 Developer-facing notes. The physics is in [model.md](./model.md).
 
@@ -23,7 +23,7 @@ The five screen models are independent. `src/main.ts` passes one `HabitabilityLa
 the preferences dialog and the four screens that display equations (`EnergyBalanceScreen`,
 `GreenhouseScreen`, `ZoneEdgesScreen`, `EscapeScreen`; `AgingStarScreen` does not take preferences).
 
-## Decisions
+## Key design decisions
 
 - **Presets mark themselves "custom".** Each preset-driven model sets its sliders inside an
   `applyingPreset` guard; any other change to those sliders switches the preset to `custom`
@@ -54,6 +54,11 @@ the preferences dialog and the four screens that display equations (`EnergyBalan
   typical hop takes 1.6 s; molecules returning to the surface are relaunched with a fresh speed,
   escapers are counted at r = 3 R. Any change of gas, speed or temperature restarts the swarm.
   `log10FractionFasterThan` switches to the asymptotic form above λ = 600 to stay finite.
+- **Planet data extracted, not fetched.** `scripts/extract-planets.ts` reads ExoplanetsDatabase's
+  snapshot from the sibling checkout and fails if the snapshot lacks limit flags, so a stale
+  upstream snapshot cannot silently turn bounds into measurements.
+- **Vendored stellar tracks.** `src/common/model/data/shzStars.ts` is copied from HabitableZones
+  (one 480 KB line) and excluded from Biome; do not reformat it.
 - **Strings bound to text.** Never set `.string` on a `Text`/`RichText` created from a localized
   `StringProperty`: it writes through to the shared property. Value labels start from `""`.
 
@@ -70,7 +75,3 @@ the preferences dialog and the four screens that display equations (`EnergyBalan
 - `tests/viewRegressions.test.ts` keeps the timeline and localized strings alive while checking
   that replaced milestone labels are collected, and checks extreme temperatures against the real
   history chart and the thermometer's supported range.
-- Node >= 26 is required (`node` runs TypeScript scripts such as `scripts/extract-planets.ts`
-  directly). Fleet checks also cover Playwright fuzz (`npm run test:fuzz`), headless and browser
-  soak suites (`npm run test:soak`), dependency boundaries (`npm run check:architecture`,
-  `npm run test:architecture`), and unused-code checks (`npm run check:unused`).

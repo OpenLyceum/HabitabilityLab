@@ -1,7 +1,9 @@
-# Habitability Lab — model
+# Habitability Lab — Model
 
 This document describes the physics, data and simplifications behind each screen, for an
 educator. Developer notes are in [implementation-notes.md](./implementation-notes.md).
+
+## Overview
 
 The sim asks one question across five screens: **why can one planet keep liquid water on its
 surface while another cannot?** It moves from a bare rock in sunlight (Energy Balance), to an
@@ -39,7 +41,7 @@ from its whole surface (4πR²). It warms or cools until the two match:
 
 ```
 absorbed = S (1 − A) / 4        emitted = σ T⁴
-T_eq     = [ S (1 − A) / (4σ) ]^¼   ≈ 278.6 K × [ S/S⊕ · (1 − A) ]^¼
+T_eq     = [ S (1 − A) / (4σ) ]^¼   ≈ 278.3 K × [ S/S⊕ · (1 − A) ]^¼
 ```
 
 The factor 4 is the cross-section-to-surface ratio, and it assumes the planet spreads the heat
@@ -60,7 +62,8 @@ sub-stepping (the right-hand side is stiff only at very high T; dt is capped so 
 dt < 0.2 C / (4σT³)).
 
 **Controls.** Star luminosity (0.001–10 L☉, log), distance (0.1–5 AU, log; draggable planet),
-albedo (0–0.95), heat spread. **Readouts.** S in S⊕ and W m⁻², absorbed and emitted power per
+albedo (0–0.95), heat spread. The screen opens on the Earth preset with the planet at 150 K, so
+students see it warm towards equilibrium. **Readouts.** S in S⊕ and W m⁻², absorbed and emitted power per
 square metre (two bars that become equal), current and equilibrium temperature, and the measured
 mean surface temperature when a solar-system preset is chosen.
 
@@ -99,6 +102,9 @@ readout says "greenhouse warming ΔT = T_surface − T_eq".
 
 ### Liquid water needs pressure too
 
+**Controls.** Starlight (0.1–10 S⊕, log) and albedo set T_eq as on Energy Balance; τ and surface
+pressure are independent sliders. The screen opens on the Earth preset.
+
 The second panel is the **phase diagram of water**, log pressure against temperature, with the
 planet's surface (T_surface, P_surface) as a dot. Surface pressure is its own slider
 (0.0001–200 bar, log), since τ and pressure are independent in this model.
@@ -120,8 +126,10 @@ The dot's region gives the verdict: **ice**, **liquid water possible**, or **vap
 (above the critical point, "supercritical"). The verdict assumes water is present; whether a
 planet has water at all is outside the model.
 
-**Presets:** Venus (τ 140, 92 bar), Earth (τ 0.85, 1.013 bar), Mars (τ 0, 0.006 bar), plus an
-"Early Mars" scenario (thicker CO₂ atmosphere, ~1 bar, τ ≈ 1.5, still colder than freezing),
+**Presets** take each planet's distance, albedo and pressure from the Energy Balance table and
+solve for the τ that gives its measured temperature: Venus (τ ≈ 141, 92 bar), Earth (τ ≈ 0.85,
+1.013 bar), Mars (τ ≈ 0.005, 0.006 bar). "Early Mars" uses the faint young Sun (0.75 L☉) at Mars's
+distance with a thicker CO₂ atmosphere (1 bar, τ = 1.5): T_surface ≈ 236 K, still below freezing,
 which links to the faint young Sun on the Aging Star screen. Mars sits almost exactly at the
 triple-point pressure (611.657 Pa ≈ 0.006 bar): even when warm enough, liquid water boils away.
 
@@ -169,7 +177,7 @@ it can sit closer in.
 2. **System view:** a top view of the chosen star with its habitable zone drawn to scale
    (optimistic and conservative annuli, auto-zoomed), and the planets of a real system on their
    orbits. A star-temperature slider (2600–7200 K) picks a main-sequence star, or a preset picks
-   a real host.
+   a real host. The screen opens on TRAPPIST-1 with planet e selected.
 
 For the slider's main-sequence star, luminosity comes from a table of dwarf-star properties
 interpolated in log L against T★ (Pecaut & Mamajek 2013, values approximate):
@@ -286,6 +294,10 @@ The status includes the estimated age at locking. The uncertainty is at least a 
   universe (13.8 Gyr). The time axis is linear with a "zoom to late stages" toggle.
 - Playback (play/pause/step, speed) and a draggable age cursor.
 
+**Controls.** Star mass (one of the 17 track masses), starting distance (0.02–30 AU, log), CHZ
+duration (default 4 Gyr), playback and the age cursor. One playback crosses the timeline window in
+40 s.
+
 **Presets:** Sun with Venus, Earth and Mars (d₀ 0.723, 1.0, 1.524 AU); a 0.3 M☉ red dwarf with a
 planet at 0.16 AU; Kepler-442 (0.6 M☉ track, 0.41 AU); Kepler-452 (1.0 M☉ track, 1.05 AU);
 a 2 M☉ A star with a planet at 5 AU. Stars snap to the nearest catalog mass.
@@ -319,11 +331,13 @@ gas stays for billions of years if v_esc > 6 v_rms (v_rms = √(3kT/m)), equival
 **Animation:** molecules leave the surface with speeds drawn from the 3-D Maxwell–Boltzmann
 distribution and move radially in the planet's gravity, in units of the planet's radius and
 escape speed (r'' = −v_esc²R / (2r²)). Slow ones arc back, those with v ≥ v_esc leave the frame
-and are counted. Speeds are exaggerated by a single display factor so typical molecules rise a
-visible height; the escaping fraction shown is the analytic one, not the sample count.
+and are counted once they reach 3 R. Speeds are true (in units of v_esc); instead, height is drawn
+on a stretched logarithmic scale tied to the gas's typical hop, with ticks giving the true height in
+body radii, and time is scaled so a typical hop takes about 1.6 s. The escaping fraction shown is
+the analytic one, not the sample count (160 molecules could not resolve tails of 10⁻¹⁰).
 
 **Controls:** gas (H₂, He, H₂O, N₂, O₂, CO₂), temperature (50–3000 K, log), body preset or custom
-v_esc (0.5–60 km s⁻¹, log).
+v_esc (0.5–60 km s⁻¹, log). The screen opens on Earth with N₂.
 
 **Body presets** use the temperature of the upper atmosphere (exosphere), where escape happens,
 when it is known, since it is much hotter than the surface for Earth:
@@ -370,22 +384,46 @@ dwarfs (next paragraph).
 high-energy (XUV) radiation, and for much longer, which drives escape; an info note says the line
 probably lies higher (worse) for planets of red dwarfs.
 
-## Data and sources
+## Real-planet data
+
+All exoplanet values come from ExoplanetsDatabase's frozen snapshot of the NASA Exoplanet Archive
+(`pscomppars`, retrieved 2026-11-06). `scripts/extract-planets.ts` (`npm run extract-planets`)
+reads `../ExoplanetsDatabase/src/common/model/data/pscomppars.json` and writes
+`src/common/model/data/planets.json`: the 28 curated planets, 1,683 small-planet points
+(R < 2 R⊕) and 611 shoreline planets (R < 4 R⊕). Re-run it after ExoplanetsDatabase refreshes its
+snapshot.
+
+The snapshot keeps the archive's limit flags (+1 upper, −1 lower). Curated cards show ≤/≥ and name
+the bound: Kepler-62 e and f have mass upper limits of 36 and 35 M⊕, not measured masses. The
+shoreline sample excludes bounds, estimated masses or radii, and RV minimum masses; the
+small-planet points exclude limits on radius, starlight or star temperature.
+
+## Simplifications and assumptions
+
+Each screen's own simplifications are given above. Across the sim:
+
+- One-dimensional, globally averaged physics: no seasons, latitude, clouds or ocean circulation;
+  heat spread is either whole-planet or day-side only.
+- The greenhouse is grey (one τ for all infrared wavelengths), and pressure is independent of τ.
+- Habitable-zone edges assume an Earth-like planet with water and a CO₂–H₂O atmosphere, and are
+  clamped to the Kopparapu fit range 2600–7200 K.
+- Stellar evolution is the tabulated solar-metallicity tracks, with no pre-main-sequence phase;
+  engulfment ignores tidal drag; the tidal-lock time is an order-of-magnitude estimate.
+- Escape is thermal (Jeans) only; the cosmic shoreline is an empirical line normalised by eye and
+  uses total, not XUV, starlight.
+- Being "inside the zone" or "above the shoreline" means only that liquid water or an atmosphere is
+  possible; the sim does not say whether a planet has water.
+
+## References
 
 - Planet values: NASA Exoplanet Archive `pscomppars` via ExoplanetsDatabase's frozen snapshot
-  (retrieved 2026-11-06); solar-system values: NASA planetary fact sheets.
+  (retrieved 2026-11-06); Solar System values: NASA planetary fact sheets.
 - Kopparapu et al. 2013, ApJ 765, 131; Kopparapu et al. 2014, ApJL 787, L29.
 - Pecaut & Mamajek 2013, ApJS 208, 9 (dwarf-star table, approximate values).
-- Hurley, Pols & Tout 2000, MNRAS 315, 543 (tracks, via the NAAP simulator).
-- Wagner & Pruss 1993; IAPWS 2011 (water phase boundaries).
+- Hurley, Pols & Tout 2000, MNRAS 315, 543 (tracks, via the NAAP Circumstellar Habitable Zone
+  Simulator and HabitableZones).
+- Wagner & Pruss 1993, J. Phys. Chem. Ref. Data 22, 783; IAPWS 2011 (water phase boundaries).
 - Gladman et al. 1996, Icarus 122, 166 (tidal locking).
+- Schröder & Smith 2008, MNRAS 386, 155 (tidal drag and engulfment).
 - Zahnle & Catling 2017, ApJ 843, 122 (cosmic shoreline).
 - Luger & Barnes 2015, Astrobiology 15, 119 (pre-main-sequence water loss).
-
-## Archive limits and data correction (2026-11-06)
-
-The upstream snapshot now preserves the archive's parameter limit flags (+1 upper, −1 lower).
-Curated cards display ≤/≥ and identify the bound. For example, Kepler-62 e/f have mass upper
-limits of 36/35 M⊕, not measured masses. The shoreline sample excludes these bounds, estimated
-masses/radii, and RV minimum masses. Regeneration yields 611 shoreline planets and 1,683 small
-planet background points; the latter exclude limits on radius, starlight, or star temperature.
