@@ -12,6 +12,7 @@ import {
   equilibriumTemperature,
   greenhouseSurfaceTemperature,
   opticalDepthFor,
+  reflectedFlux,
   relaxationTimeYears,
   starlight,
   stepTemperature,
@@ -188,6 +189,16 @@ describe("escape", () => {
   });
 });
 
+describe("reflected starlight", () => {
+  it("shares starlight with the absorbed flux in both heat-spread modes", () => {
+    for (const spread of ["wholePlanet", "daySide"] as const) {
+      expect(reflectedFlux(1, 0.5, spread)).toBeCloseTo(absorbedFlux(1, 0.5, spread), 10);
+      expect(reflectedFlux(2, 0.3, spread)).toBeCloseTo((absorbedFlux(2, 0.3, spread) * 0.3) / 0.7, 10);
+    }
+    expect(reflectedFlux(1, 0.3, "daySide")).toBeCloseTo(2 * reflectedFlux(1, 0.3), 10);
+  });
+});
+
 describe("planet data", () => {
   it("has the curated planets with starlight and star temperatures", () => {
     expect(CURATED_PLANETS.length).toBeGreaterThan(20);
@@ -205,6 +216,18 @@ describe("planet data", () => {
     expect(upperBound?.mass).toBe(35);
     expect(upperBound?.massLimit).toBe(1);
     expect(upperBound?.massMeasured).toBe(false);
-    expect(SHORELINE_PLANETS.some((p) => p.name === "LHS 3844 b")).toBe(true);
+  });
+
+  it("puts red-dwarf planets on the shoreline sides named in the explanation", () => {
+    const relativeStarlight = (name: string): number => {
+      const planet = SHORELINE_PLANETS.find((p) => p.name === name);
+      if (!planet) {
+        throw new Error(`No shoreline planet ${name}`);
+      }
+      return planet.insolation / shorelineStarlight(planet.escapeSpeed);
+    };
+    expect(relativeStarlight("TRAPPIST-1 b")).toBeLessThan(1);
+    expect(relativeStarlight("TRAPPIST-1 c")).toBeLessThan(1);
+    expect(relativeStarlight("LHS 3844 b")).toBeGreaterThan(2);
   });
 });

@@ -5,7 +5,8 @@ import { PHASE_DIAGRAM_NODE_SETTINGS } from "../../HabitabilityLabConstants.js";
  * The phase diagram of water: surface temperature (linear) against surface
  * pressure (log), with the ice, liquid, vapour and supercritical regions shaded
  * from the IAPWS curves, the triple and critical points marked, Venus, Earth and
- * Mars as reference dots, and the planet's surface as a larger dot.
+ * Mars as reference dots, and the planet's surface as a larger dot. An arrowhead
+ * beside that dot says the surface is hotter or colder than the axis shows.
  */
 
 import { Multilink, type TReadOnlyProperty } from "scenerystack/axon";
@@ -32,6 +33,8 @@ const T_MAX: number = PHASE_DIAGRAM_NODE_SETTINGS.T_MAX;
 const P_MIN_BAR: number = PHASE_DIAGRAM_NODE_SETTINGS.P_MIN_BAR;
 const P_MAX_BAR: number = PHASE_DIAGRAM_NODE_SETTINGS.P_MAX_BAR;
 const SAMPLES: number = PHASE_DIAGRAM_NODE_SETTINGS.SAMPLES;
+const ARROW_LENGTH: number = PHASE_DIAGRAM_NODE_SETTINGS.OFF_SCALE_ARROW_LENGTH;
+const ARROW_GAP: number = PHASE_DIAGRAM_NODE_SETTINGS.OFF_SCALE_ARROW_GAP;
 
 export class PhaseDiagramNode extends Node {
   public constructor(model: GreenhouseModel, width: number, height: number) {
@@ -205,13 +208,31 @@ export class PhaseDiagramNode extends Node {
       stroke: HabitabilityLabColors.selectedColorProperty,
       lineWidth: PHASE_DIAGRAM_NODE_SETTINGS.PLANET_DOT_LINE_WIDTH,
     });
+    const offScaleArrow = new Path(
+      new Shape()
+        .moveTo(0, 0)
+        .lineTo(-ARROW_LENGTH, -PHASE_DIAGRAM_NODE_SETTINGS.OFF_SCALE_ARROW_HALF_WIDTH)
+        .lineTo(-ARROW_LENGTH, PHASE_DIAGRAM_NODE_SETTINGS.OFF_SCALE_ARROW_HALF_WIDTH)
+        .close(),
+      { fill: HabitabilityLabColors.selectedColorProperty },
+    );
     Multilink.multilink([model.surfaceTemperatureProperty, model.pressureProperty], (kelvin, bar) => {
       planetDot.x = Math.min(width, Math.max(0, x(kelvin)));
       planetDot.y = y(bar);
+      // Off the temperature axis: hold the dot inside the edge, with an arrowhead pointing past it.
+      const direction = kelvin > T_MAX ? 1 : kelvin < T_MIN ? -1 : 0;
+      offScaleArrow.visible = direction !== 0;
+      if (direction !== 0) {
+        const edge = direction > 0 ? width : 0;
+        offScaleArrow.x = edge;
+        offScaleArrow.y = planetDot.y;
+        offScaleArrow.setScaleMagnitude(direction, 1);
+        planetDot.x = edge - direction * (ARROW_LENGTH + ARROW_GAP + PHASE_DIAGRAM_NODE_SETTINGS.PLANET_DOT_RADIUS);
+      }
     });
 
     chart.plotLayer.children = [vapourRegion, iceRegion, liquidRegion, supercriticalRegion, boundaries, ...labels];
-    chart.overlayLayer.children = [triple, critical, ...references, planetDot];
+    chart.overlayLayer.children = [triple, critical, ...references, offScaleArrow, planetDot];
     this.children = [chart];
   }
 }

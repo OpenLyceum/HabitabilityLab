@@ -13,19 +13,29 @@ import { DerivedProperty, Multilink, PatternStringProperty, type TReadOnlyProper
 import { Shape } from "scenerystack/kite";
 import {
   Circle,
+  DragListener,
   Line,
   Node,
+  type NodeOptions,
   Path,
   Rectangle,
-  RichDragListener,
   RichText,
   type TColor,
   Text,
 } from "scenerystack/scenery";
+import { AccessibleSlider, type AccessibleSliderOptions } from "scenerystack/sun";
+import { reflectedFlux } from "../../common/model/climate.js";
 import { SOLAR_PLANETS } from "../../common/model/planets.js";
-import { formatSignificant } from "../../common/view/chartUtils.js";
+import { formatSignificant, toPlainText } from "../../common/view/chartUtils.js";
+import { createLogarithmicProxy } from "../../common/view/controls.js";
 import { arrow, arrowWidthForFlux } from "../../common/view/fluxArrows.js";
-import { bodyNameProperty, formatFlux, formatStarlight, unitDependencies } from "../../common/view/formatters.js";
+import {
+  bodyNameProperty,
+  formatFlux,
+  formatStarlight,
+  unitDependencies,
+  valueWithUnits,
+} from "../../common/view/formatters.js";
 import { StarNode } from "../../common/view/StarNode.js";
 import HabitabilityLabColors from "../../HabitabilityLabColors.js";
 import { ENERGY_DISTANCE_RANGE, FONTS, SOLAR_CONSTANT, SUN_TEMPERATURE_K } from "../../HabitabilityLabConstants.js";
@@ -37,7 +47,9 @@ const AXIS_LEFT_MARGIN: number = ENERGY_SPACE_NODE_SETTINGS.AXIS_LEFT_MARGIN;
 const AXIS_RIGHT_MARGIN: number = ENERGY_SPACE_NODE_SETTINGS.AXIS_RIGHT_MARGIN;
 const PLANET_RADIUS: number = ENERGY_SPACE_NODE_SETTINGS.PLANET_RADIUS;
 
-/** Keyboard step of the planet, decades of distance (Shift: a quarter of it). */
+const AccessibleSliderNode = AccessibleSlider(Node, 0);
+
+/** Keyboard step of the planet, decades of distance (Shift: a quarter of it; Page Up/Down: five of them). */
 const KEYBOARD_STEP_DECADES: number = ENERGY_SPACE_NODE_SETTINGS.KEYBOARD_STEP_DECADES;
 
 export class EnergySpaceNode extends Node {
@@ -47,6 +59,12 @@ export class EnergySpaceNode extends Node {
     super();
     const strings = StringManager.getInstance().getEnergyBalanceStrings();
     const a11y = StringManager.getInstance().getEnergyBalanceA11yStrings();
+    const units = StringManager.getInstance().getUnitStrings();
+    const logDistanceProperty = createLogarithmicProxy(
+      model.distanceProperty,
+      ENERGY_DISTANCE_RANGE,
+      ENERGY_SPACE_NODE_SETTINGS.DISTANCE_SIGNIFICANT_FIGURES,
+    );
 
     const background = new Rectangle(0, 0, width, height, {
       fill: HabitabilityLabColors.spaceColorProperty,
@@ -72,14 +90,13 @@ export class EnergySpaceNode extends Node {
     for (const d of [0.1, 0.2, 0.5, 1, 2, 5]) {
       const x = xForDistance(d);
       axisShape.moveTo(x, axisY).lineTo(x, axisY + 5);
-      tickLabels.push(
-        new Text(formatSignificant(d, 1), {
-          font: FONTS.TICK_LABEL,
-          fill: HabitabilityLabColors.spaceTextColorProperty,
-          centerX: x,
-          top: axisY + ENERGY_SPACE_NODE_SETTINGS.TOP_OFFSET,
-        }),
-      );
+      const label = new Text("", { font: FONTS.TICK_LABEL, fill: HabitabilityLabColors.spaceTextColorProperty });
+      units.decimalSeparatorStringProperty.link(() => {
+        label.string = formatSignificant(d, 1);
+        label.centerX = x;
+        label.top = axisY + ENERGY_SPACE_NODE_SETTINGS.TOP_OFFSET;
+      });
+      tickLabels.push(label);
     }
     const axis = new Path(axisShape, { stroke: HabitabilityLabColors.spaceTextColorProperty, lineWidth: 1 });
     const axisTitle = new Text(strings.distanceAxisStringProperty, {
@@ -103,7 +120,7 @@ export class EnergySpaceNode extends Node {
           }),
           new Text(bodyNameProperty(planet.key), {
             font: FONTS.SMALL,
-            fill: HabitabilityLabColors.mutedTextColorProperty,
+            fill: HabitabilityLabColors.spaceMutedTextColorProperty,
             centerX: x,
             bottom: axisY - ENERGY_SPACE_NODE_SETTINGS.SOLAR_MARKS_BOTTOM_OFFSET,
             maxWidth: ENERGY_SPACE_NODE_SETTINGS.SOLAR_MARKS_MAX_WIDTH,
@@ -134,33 +151,45 @@ export class EnergySpaceNode extends Node {
       fill: HabitabilityLabColors.nightSideShadeColorProperty,
       pickable: false,
     });
-    const planetNode = new Node({
+    const planetOptions: AccessibleSliderOptions & NodeOptions = {
+      // A slider to assistive technology, stepping in decades of distance.
+      valueProperty: logDistanceProperty,
+      enabledRangeProperty: logDistanceProperty.rangeProperty,
+      keyboardStep: KEYBOARD_STEP_DECADES,
+      shiftKeyboardStep: KEYBOARD_STEP_DECADES / 4,
+      pageKeyboardStep: KEYBOARD_STEP_DECADES * 5,
+      pdomCreateAriaValueText: () =>
+        toPlainText(
+          valueWithUnits(
+            formatSignificant(model.distanceProperty.value, ENERGY_SPACE_NODE_SETTINGS.DISTANCE_SIGNIFICANT_FIGURES),
+            units.spoken.auStringProperty.value,
+          ),
+        ),
+      pdomDependencies: [
+        units.valueUnitsPatternStringProperty,
+        units.decimalSeparatorStringProperty,
+        units.spoken.auStringProperty,
+      ],
       children: [planetDisc, nightSide],
-      tagName: "div",
-      focusable: true,
       accessibleName: a11y.controls.distanceStringProperty,
+      accessibleHelpText: StringManager.getInstance().getCommonStrings().keyboardHelp.movePlanetStringProperty,
       y: planetY,
-    });
+    };
+    const planetNode = new AccessibleSliderNode(planetOptions);
     this.planetNode = planetNode;
 
-    const dragListener = new RichDragListener({
-      dragListenerOptions: {
+    // Keep the planet where it was grabbed instead of centring it on the pointer.
+    let grabOffset = 0;
+    planetNode.addInputListener(
+      new DragListener({
+        start: (event) => {
+          grabOffset = planetNode.x - this.globalToLocalPoint(event.pointer.point).x;
+        },
         drag: (event) => {
-          model.distanceProperty.value = distanceForX(this.globalToLocalPoint(event.pointer.point).x);
+          model.distanceProperty.value = distanceForX(this.globalToLocalPoint(event.pointer.point).x + grabOffset);
         },
-      },
-      keyboardDragListenerOptions: {
-        dragDelta: 1,
-        shiftDragDelta: 0.25,
-        drag: (_event, listener) => {
-          const decades = listener.modelDelta.x * KEYBOARD_STEP_DECADES;
-          model.distanceProperty.value = ENERGY_DISTANCE_RANGE.constrainValue(
-            model.distanceProperty.value * 10 ** decades,
-          );
-        },
-      },
-    });
-    planetNode.addInputListener(dragListener);
+      }),
+    );
 
     const arrowsLayer = new Node({ children: [absorbedArrow, reflectedArrow, ...infraredArrows], pickable: false });
 
@@ -171,8 +200,9 @@ export class EnergySpaceNode extends Node {
         model.emittedProperty,
         model.starlightProperty,
         model.albedoProperty,
+        model.heatSpreadProperty,
       ],
-      (distance, absorbed, emitted, s, albedo) => {
+      (distance, absorbed, emitted, s, albedo, spread) => {
         const x = xForDistance(distance);
         planetNode.x = x;
         const inLength = Math.min(70, Math.max(30, x - STAR_X - 40));
@@ -184,7 +214,7 @@ export class EnergySpaceNode extends Node {
           planetY,
           absorbedWidth,
         );
-        const reflected = (s * SOLAR_CONSTANT * albedo) / 4;
+        const reflected = reflectedFlux(s, albedo, spread);
         const reflectedWidth = arrowWidthForFlux(reflected);
         reflectedArrow.visible = reflected > 1;
         reflectedArrow.shape = arrow(

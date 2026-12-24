@@ -102,6 +102,24 @@ const HabitabilityLabColors = {
     projector: "#e8ecf5",
   }),
 
+  /** Secondary labels drawn on the dark space views (light in both profiles). */
+  spaceMutedTextColorProperty: new ProfileColorProperty(HabitabilityLabNamespace, "spaceMutedText", {
+    default: "#9aa4b8",
+    projector: "#9aa4b8",
+  }),
+
+  /** Ring around a planet in the space views (light in both profiles). */
+  spaceSelectedColorProperty: new ProfileColorProperty(HabitabilityLabNamespace, "spaceSelected", {
+    default: "#ffffff",
+    projector: "#ffffff",
+  }),
+
+  /** Tidal-lock circle in the space view: readable on dark space and on the light projector zones. */
+  spaceTidalLockColorProperty: new ProfileColorProperty(HabitabilityLabNamespace, "spaceTidalLock", {
+    default: "#ba68c8",
+    projector: "#ab47bc",
+  }),
+
   /** Chart plotting area. */
   chartBackgroundColorProperty: new ProfileColorProperty(HabitabilityLabNamespace, "chartBackground", {
     default: "#0b1020",
@@ -184,6 +202,12 @@ const HabitabilityLabColors = {
   surfaceColorProperty: new ProfileColorProperty(HabitabilityLabNamespace, "surface", {
     default: "#8d6e63",
     projector: "#8d6e63",
+  }),
+
+  /** Text drawn on the planet surface. */
+  groundTextColorProperty: new ProfileColorProperty(HabitabilityLabNamespace, "groundText", {
+    default: "#ffffff",
+    projector: "#ffffff",
   }),
 
   /** Ice region of the phase diagram. */

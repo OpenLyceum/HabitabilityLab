@@ -18,6 +18,7 @@ import { HBox, Node, Rectangle, RichText, Text, VBox } from "scenerystack/scener
 import { ResetAllButton, TimeControlNode, TimeSpeed } from "scenerystack/scenery-phet";
 import { ScreenView, type ScreenViewOptions } from "scenerystack/sim";
 import { ComboBox } from "scenerystack/sun";
+import { Utterance } from "scenerystack/utterance-queue";
 import {
   FLAT_PLAY_PAUSE_STEP_BUTTON_OPTIONS,
   FLAT_RESET_ALL_BUTTON_OPTIONS,
@@ -59,6 +60,7 @@ import { StringManager } from "../../i18n/StringManager.js";
 import { AGING_PRESETS, type AgingStarModel } from "../model/AgingStarModel.js";
 import { AgingStarScreenSummaryContent } from "./AgingStarScreenSummaryContent.js";
 import { AgingSystemViewNode } from "./AgingSystemViewNode.js";
+import { type AgingStarSituation, agingStarSituation, describeAgingStarChange } from "./agingStarResponses.js";
 import { HRDiagramNode } from "./HRDiagramNode.js";
 import { TimelineNode } from "./TimelineNode.js";
 
@@ -74,7 +76,12 @@ const READOUT_WIDTH: number = AGING_STAR_SCREEN_VIEW_SETTINGS.READOUT_WIDTH;
 const STEP_SECONDS: number = AGING_STAR_SCREEN_VIEW_SETTINGS.STEP_SECONDS;
 
 export class AgingStarScreenView extends ScreenView {
+  private readonly model: AgingStarModel;
   private readonly systemView: AgingSystemViewNode;
+
+  /** What screen-reader users were last told about the star and the planet. */
+  private announcedSituation: AgingStarSituation;
+  private readonly situationUtterance = new Utterance();
 
   public constructor(model: AgingStarModel, providedOptions?: AgingStarScreenViewOptions) {
     const options = optionize<AgingStarScreenViewOptions, EmptySelfOptions, ScreenViewOptions>()(
@@ -84,6 +91,8 @@ export class AgingStarScreenView extends ScreenView {
       providedOptions,
     );
     super(options);
+    this.model = model;
+    this.announcedSituation = agingStarSituation(model);
 
     const stringManager = StringManager.getInstance();
     const strings = stringManager.getAgingStarStrings();
@@ -110,8 +119,8 @@ export class AgingStarScreenView extends ScreenView {
       CONTROL_PANEL_WIDTH - 30,
     );
     const massLabel = (mass: number): TReadOnlyProperty<string> =>
-      new DerivedProperty([units.solarMassesStringProperty, units.valueUnitsPatternStringProperty], () =>
-        valueWithUnits(String(mass), units.solarMassesStringProperty.value),
+      DerivedProperty.deriveAny([units.solarMassesStringProperty, ...unitDependencies()], () =>
+        valueWithUnits(formatSignificant(mass), units.solarMassesStringProperty.value),
       );
     const massComboBox = new ComboBox(
       model.trackMassProperty,
@@ -134,6 +143,7 @@ export class AgingStarScreenView extends ScreenView {
       {
         logarithmic: true,
         unitsProperty: units.auStringProperty,
+        spokenUnitsProperty: units.spoken.auStringProperty,
         significantFigures: AGING_STAR_SCREEN_VIEW_SETTINGS.DISTANCE_CONTROL_SIGNIFICANT_FIGURES,
       },
     );
@@ -263,7 +273,7 @@ export class AgingStarScreenView extends ScreenView {
           spacing: AGING_STAR_SCREEN_VIEW_SETTINGS.LEGEND_COLUMN_SPACING,
           children: [
             legendItem(HabitabilityLabColors.continuousZoneColorProperty, chzLabel),
-            legendItem(HabitabilityLabColors.tidalLockColorProperty, strings.lockDistanceStringProperty, true),
+            legendItem(HabitabilityLabColors.spaceTidalLockColorProperty, strings.lockDistanceStringProperty, true),
           ],
         }),
       ],
@@ -340,6 +350,10 @@ export class AgingStarScreenView extends ScreenView {
       }),
       READOUT_WIDTH,
     );
+    // Once the star has swallowed the planet, it has no orbit, temperature or spin to report.
+    const planetExistsProperty = DerivedProperty.not(model.engulfedProperty);
+    planetText.visibleProperty = planetExistsProperty;
+    bareRockText.visibleProperty = planetExistsProperty;
     const statusText = new RichText("", { font: FONTS.TITLE, lineWrap: READOUT_WIDTH });
     Multilink.multilinkAny(
       [model.statusProperty, model.engulfedProperty, strings.engulfedStringProperty, ...zoneStatusDependencies()],
@@ -373,11 +387,26 @@ export class AgingStarScreenView extends ScreenView {
       READOUT_WIDTH,
     );
     lockText.fill = HabitabilityLabColors.tidalLockColorProperty;
+    // After a core collapse the orbit is not realistic: the note about that replaces the finer details.
+    const showsSupernovaNoteProperty = DerivedProperty.and([model.coreCollapsedProperty, planetExistsProperty]);
+    lockText.visibleProperty = new DerivedProperty(
+      [planetExistsProperty, model.coreCollapsedProperty],
+      (exists, collapsed) => exists && !collapsed,
+    );
     const extrapolatedText = new RichText(strings.extrapolatedStringProperty, {
       font: FONTS.SMALL,
       fill: HabitabilityLabColors.mutedTextColorProperty,
       maxWidth: READOUT_WIDTH,
-      visibleProperty: model.extrapolatedProperty,
+      visibleProperty: new DerivedProperty(
+        [model.extrapolatedProperty, showsSupernovaNoteProperty],
+        (extrapolated, showsNote) => extrapolated && !showsNote,
+      ),
+    });
+    const supernovaText = new RichText(strings.supernovaNoteStringProperty, {
+      font: FONTS.SMALL,
+      fill: HabitabilityLabColors.tooHotColorProperty,
+      lineWrap: READOUT_WIDTH,
+      visibleProperty: showsSupernovaNoteProperty,
     });
     const readouts = new VBox({
       spacing: AGING_STAR_SCREEN_VIEW_SETTINGS.READOUTS_SPACING,
@@ -389,6 +418,7 @@ export class AgingStarScreenView extends ScreenView {
         planetText,
         bareRockText,
         statusText,
+        supernovaText,
         timeInZoneText,
         lockText,
         extrapolatedText,
@@ -398,9 +428,10 @@ export class AgingStarScreenView extends ScreenView {
     readouts.top = hrDiagram.bottom + 34;
 
     // ── Timeline (bottom) ─────────────────────────────────────────────────────
+    // Left edge of the plot itself; the axis labels hang into the margin.
     const timelineLeft = this.systemView.left + 58;
     const timeline = new TimelineNode(model, controlPanel.left - 20 - timelineLeft, TIMELINE_HEIGHT);
-    timeline.left = timelineLeft;
+    timeline.x = timelineLeft;
     timeline.bottom = bounds.maxY - SCREEN_VIEW_MARGIN - AGING_STAR_SCREEN_VIEW_SETTINGS.BOTTOM_OFFSET;
 
     // ── Time controls and Reset All ───────────────────────────────────────────
@@ -421,6 +452,7 @@ export class AgingStarScreenView extends ScreenView {
       listener: () => {
         this.interruptSubtreeInput();
         model.reset();
+        this.announcedSituation = agingStarSituation(model);
       },
       right: bounds.maxX - SCREEN_VIEW_MARGIN,
       bottom: bounds.maxY - SCREEN_VIEW_MARGIN,
@@ -458,5 +490,14 @@ export class AgingStarScreenView extends ScreenView {
 
   public override step(dt: number): void {
     this.systemView.step(dt);
+
+    // Checked once per frame, so changes that come together are announced together.
+    const situation = agingStarSituation(this.model);
+    const response = describeAgingStarChange(this.announcedSituation, situation);
+    this.announcedSituation = situation;
+    if (response) {
+      this.situationUtterance.alert = response;
+      this.addAccessibleContextResponse(this.situationUtterance, "queue");
+    }
   }
 }

@@ -17,7 +17,7 @@ screens:
 | Greenhouse | `src/greenhouse/` | Grey atmosphere (T_s⁴ = T_eq⁴(1 + ¾τ)) with back-radiation arrows; water phase diagram (IAPWS) with the surface as a dot; Venus/Earth/Mars/early-Mars presets |
 | Zone Edges | `src/zone-edges/` | Kopparapu 2013/14 bands on starlight vs T★ (log, reversed x), 28 curated archive planets (+ optional 1683 small ones), to-scale top view, planet card; planet mass for the runaway edge; any main-sequence star by T★ |
 | Aging Star | `src/aging-star/` | 17 Hurley–Pols–Tout tracks; Kopparapu edges at each age; continuously habitable zone, tidal-lock distance, engulfment; HR diagram; luminosity timeline with zone-status strip, milestones, draggable age cursor; late-stage zoom |
-| Escape | `src/escape/` | Molecules view (MB swarm in radial gravity on a stretched height scale, speed distribution, Jeans λ, escaping share, 6 v_rms verdict per gas) and cosmic-shoreline view (Solar System + 611 exoplanets, S = (v_esc/6.5 km/s)⁴) |
+| Escape | `src/escape/` | Molecules view (MB swarm in radial gravity on a stretched height scale, speed distribution, Jeans λ, escaping share, 6 v_rms verdict per gas) with play/pause/step, and cosmic-shoreline view (Solar System + 611 exoplanets, S = (v_esc/6.5 km/s)⁴) |
 
 Physics and data: [`doc/model.md`](doc/model.md). Architecture and decisions:
 [`doc/implementation-notes.md`](doc/implementation-notes.md).
@@ -31,7 +31,8 @@ Physics and data: [`doc/model.md`](doc/model.md). Architecture and decisions:
 - **`src/common/model/data/shzStars.ts` is vendored** from HabitableZones (480 KB on one line) and
   excluded from Biome in `biome.json`. Do not reformat it.
 - **The shoreline normalisation is by eye** (6.5 km/s at Earth's starlight), approved by the user;
-  it puts every Solar System body on the right side (Mars sits just below the line).
+  it puts every Solar System body on the right side except Mars, which falls just on the bare-rock side. The chart plots starlight upwards, so "Bare
+  rock" is above the line and "Atmospheres" below; name the sides, not "above" or "below".
 - **Kopparapu fits stop at 2600 K.** Temperatures are clamped for the edges (TRAPPIST-1 is 2566 K);
   the screens say so.
 - **Engulfment ignores tidal drag**, so Earth and Venus survive the Sun's giant phases here; the
@@ -67,8 +68,12 @@ Standard fleet pattern:
 - Per-screen a11y strings live under `a11y.<screenKey>` in each locale JSON; every screen summary
   has a live current-details paragraph.
 - Every screen has a wrapper `Node` with `pdomOrder` (Reset All last) and a `*KeyboardHelpContent`.
-- Custom keyboard interactions: the Energy Balance planet (left/right, Shift for smaller steps) and
-  the Aging Star age cursor (same keys), both `KeyboardDragListener`s on focusable nodes.
+- Custom keyboard interactions: the Energy Balance planet and the Aging Star age cursor, both
+  `AccessibleSlider` nodes (arrow keys, Shift for smaller steps, Page Up/Down, Home/End) with spoken
+  value text.
+- `AgingStarScreenView.step` announces changes of stage, zone status, locking and engulfment
+  (`agingStarResponses.ts`), at most one response per frame.
+- Number controls speak units in words (`units.spoken`), never the rich-text symbols.
 - Zone Edges planet dots in `ZoneDiagramNode` and `ZoneSystemViewNode` are pointer-only shortcuts;
   every star and planet has a full keyboard path via the Star combo box and Planet radio group in
   `ZoneEdgesScreenView`.

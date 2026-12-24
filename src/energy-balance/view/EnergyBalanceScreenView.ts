@@ -99,6 +99,7 @@ export class EnergyBalanceScreenView extends ScreenView {
       {
         logarithmic: true,
         unitsProperty: units.solarLuminosityStringProperty,
+        spokenUnitsProperty: units.spoken.solarLuminosityStringProperty,
         significantFigures: ENERGY_BALANCE_SCREEN_VIEW_SETTINGS.LUMINOSITY_CONTROL_SIGNIFICANT_FIGURES,
       },
     );
@@ -109,6 +110,7 @@ export class EnergyBalanceScreenView extends ScreenView {
       {
         logarithmic: true,
         unitsProperty: units.auStringProperty,
+        spokenUnitsProperty: units.spoken.auStringProperty,
         significantFigures: ENERGY_BALANCE_SCREEN_VIEW_SETTINGS.DISTANCE_CONTROL_SIGNIFICANT_FIGURES,
       },
     );

@@ -6,7 +6,8 @@ import type { HabitabilityLabPreferencesModel } from "../../preferences/Habitabi
  * The Escape screen (doc/model.md §5), with two views:
  *  - Molecules: molecules rising from the surface (left), their speed
  *    distribution with the escape speed (middle), readouts and the verdict for
- *    every gas; body presets, gas, escape speed and temperature on the right.
+ *    every gas; body presets, gas, escape speed, temperature and time controls
+ *    on the right.
  *  - Cosmic shoreline: escape speed against starlight for the Solar System and
  *    exoplanets, with the dividing line.
  */
@@ -15,10 +16,13 @@ import { DerivedProperty, PatternStringProperty, type TReadOnlyProperty } from "
 import { type EmptySelfOptions, optionize } from "scenerystack/phet-core";
 import { StringUtils } from "scenerystack/phetcommon";
 import { HBox, Node, RichText, VBox } from "scenerystack/scenery";
-import { ResetAllButton } from "scenerystack/scenery-phet";
+import { ResetAllButton, TimeControlNode } from "scenerystack/scenery-phet";
 import { ScreenView, type ScreenViewOptions } from "scenerystack/sim";
 import { Utterance } from "scenerystack/utterance-queue";
-import { FLAT_RESET_ALL_BUTTON_OPTIONS } from "../../common/HabitabilityLabButtonOptions.js";
+import {
+  FLAT_PLAY_PAUSE_STEP_BUTTON_OPTIONS,
+  FLAT_RESET_ALL_BUTTON_OPTIONS,
+} from "../../common/HabitabilityLabButtonOptions.js";
 import { HabitabilityLabPanel } from "../../common/HabitabilityLabPanel.js";
 import { formatSignificant, toPlainText } from "../../common/view/chartUtils.js";
 import {
@@ -117,6 +121,7 @@ export class EscapeScreenView extends ScreenView {
       {
         logarithmic: true,
         unitsProperty: units.kmPerSecondStringProperty,
+        spokenUnitsProperty: units.spoken.kmPerSecondStringProperty,
         significantFigures: ESCAPE_SCREEN_VIEW_SETTINGS.ESCAPE_SPEED_CONTROL_SIGNIFICANT_FIGURES,
       },
     );
@@ -127,6 +132,7 @@ export class EscapeScreenView extends ScreenView {
       {
         logarithmic: true,
         unitsProperty: units.kelvinStringProperty,
+        spokenUnitsProperty: units.spoken.kelvinStringProperty,
         significantFigures: ESCAPE_SCREEN_VIEW_SETTINGS.TEMPERATURE_CONTROL_SIGNIFICANT_FIGURES,
       },
     );
@@ -284,26 +290,32 @@ export class EscapeScreenView extends ScreenView {
           ),
           createReadout(
             new PatternStringProperty(strings.ratioPatternStringProperty, {
-              value: DerivedProperty.deriveAny([model.escapeSpeedProperty, model.rmsSpeedProperty], () =>
-                formatSignificant(
-                  model.escapeSpeedProperty.value / model.rmsSpeedProperty.value,
-                  ESCAPE_SCREEN_VIEW_SETTINGS.READOUTS_DIGITS,
-                ),
+              value: DerivedProperty.deriveAny(
+                [model.escapeSpeedProperty, model.rmsSpeedProperty, ...dependencies],
+                () =>
+                  formatSignificant(
+                    model.escapeSpeedProperty.value / model.rmsSpeedProperty.value,
+                    ESCAPE_SCREEN_VIEW_SETTINGS.READOUTS_DIGITS,
+                  ),
               ),
             }),
             READOUT_WIDTH,
           ),
           createReadout(
             new PatternStringProperty(strings.jeansPatternStringProperty, {
-              value: new DerivedProperty([model.jeansParameterProperty], (lambda) =>
-                formatSignificant(lambda, ESCAPE_SCREEN_VIEW_SETTINGS.READOUTS_DIGITS),
+              value: new DerivedProperty(
+                [model.jeansParameterProperty, units.decimalSeparatorStringProperty],
+                (lambda) => formatSignificant(lambda, ESCAPE_SCREEN_VIEW_SETTINGS.READOUTS_DIGITS),
               ),
             }),
             READOUT_WIDTH,
           ),
           createReadout(
             new PatternStringProperty(strings.fractionPatternStringProperty, {
-              value: new DerivedProperty([model.log10EscapingFractionProperty], (log) => formatPowerFraction(log)),
+              value: new DerivedProperty(
+                [model.log10EscapingFractionProperty, units.decimalSeparatorStringProperty],
+                (log) => formatPowerFraction(log),
+              ),
             }),
             READOUT_WIDTH,
           ),
@@ -336,6 +348,7 @@ export class EscapeScreenView extends ScreenView {
       strings.shorelineTitleStringProperty,
       ESCAPE_SCREEN_VIEW_SETTINGS.SHORELINE_TITLE_CREATE_TITLE_MAX_WIDTH,
     );
+    // Left edge of the plot itself; the axis labels hang into the margin.
     const shorelineLeft = bounds.minX + SCREEN_VIEW_MARGIN + 66;
     const shoreline = new ShorelineNode(
       model,
@@ -344,7 +357,7 @@ export class EscapeScreenView extends ScreenView {
     );
     shorelineTitle.left = shorelineLeft;
     shorelineTitle.top = bounds.minY + SCREEN_VIEW_MARGIN;
-    shoreline.left = shorelineLeft;
+    shoreline.x = shorelineLeft;
     shoreline.top = shorelineTitle.bottom + 10;
     const shorelineView = new Node({
       visibleProperty: shorelineVisibleProperty,
@@ -361,7 +374,21 @@ export class EscapeScreenView extends ScreenView {
       bottom: bounds.maxY - SCREEN_VIEW_MARGIN,
     });
 
-    this.children = [moleculesView, shorelineView, controlPanel, resetAllButton];
+    // Play, pause and step for the molecules, which otherwise never stop moving.
+    const timeControlNode = new TimeControlNode(model.timer.isPlayingProperty, {
+      visibleProperty: moleculesVisibleProperty,
+      playPauseStepButtonOptions: {
+        ...FLAT_PLAY_PAUSE_STEP_BUTTON_OPTIONS,
+        stepForwardButtonOptions: {
+          ...FLAT_PLAY_PAUSE_STEP_BUTTON_OPTIONS.stepForwardButtonOptions,
+          listener: () => model.advance(ESCAPE_SCREEN_VIEW_SETTINGS.STEP_SECONDS),
+        },
+      },
+    });
+    timeControlNode.right = resetAllButton.left - ESCAPE_SCREEN_VIEW_SETTINGS.TIME_CONTROL_RIGHT_OFFSET;
+    timeControlNode.centerY = resetAllButton.centerY;
+
+    this.children = [moleculesView, shorelineView, controlPanel, timeControlNode, resetAllButton];
     this.addChild(
       new Node({
         pdomOrder: [
@@ -372,6 +399,7 @@ export class EscapeScreenView extends ScreenView {
           temperatureControl,
           exoplanetsCheckbox,
           explanationButton,
+          timeControlNode,
           resetAllButton,
         ],
       }),

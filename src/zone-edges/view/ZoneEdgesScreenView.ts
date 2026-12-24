@@ -148,6 +148,7 @@ export class ZoneEdgesScreenView extends ScreenView {
       KOPPARAPU_TEMPERATURE_RANGE,
       {
         unitsProperty: units.kelvinStringProperty,
+        spokenUnitsProperty: units.spoken.kelvinStringProperty,
         significantFigures: ZONE_EDGES_SCREEN_VIEW_SETTINGS.TEMPERATURE_CONTROL_SIGNIFICANT_FIGURES,
         delta: ZONE_EDGES_SCREEN_VIEW_SETTINGS.TEMPERATURE_CONTROL_DELTA,
       },
@@ -209,8 +210,12 @@ export class ZoneEdgesScreenView extends ScreenView {
       PLANET_MASS_CHOICES.map((mass) => ({
         value: mass,
         labelProperty: new DerivedProperty(
-          [units.earthMassesStringProperty, units.valueUnitsPatternStringProperty],
-          () => valueWithUnits(String(mass), units.earthMassesStringProperty.value),
+          [
+            units.earthMassesStringProperty,
+            units.valueUnitsPatternStringProperty,
+            units.decimalSeparatorStringProperty,
+          ],
+          () => valueWithUnits(formatSignificant(mass), units.earthMassesStringProperty.value),
         ),
       })),
       a11y.controls.planetMassStringProperty,
@@ -272,15 +277,17 @@ export class ZoneEdgesScreenView extends ScreenView {
     // ── Diagram (left) ────────────────────────────────────────────────────────
     const diagramTitle = createTitle(strings.diagramTitleStringProperty, DIAGRAM_WIDTH);
     const diagram = new ZoneDiagramNode(model, DIAGRAM_WIDTH, DIAGRAM_HEIGHT);
-    diagram.left = bounds.minX + SCREEN_VIEW_MARGIN + ZONE_EDGES_SCREEN_VIEW_SETTINGS.LEFT_OFFSET;
-    diagramTitle.left = diagram.left;
+    // x is the left edge of the plot itself; the axis labels hang into the margin.
+    diagram.x = bounds.minX + SCREEN_VIEW_MARGIN + ZONE_EDGES_SCREEN_VIEW_SETTINGS.LEFT_OFFSET;
+    diagramTitle.left = diagram.x;
     diagramTitle.top = bounds.minY + SCREEN_VIEW_MARGIN;
     diagram.top = diagramTitle.bottom + ZONE_EDGES_SCREEN_VIEW_SETTINGS.TOP_OFFSET;
 
     // ── Top view and planet card (middle) ─────────────────────────────────────
     const systemTitle = createTitle(strings.systemTitleStringProperty, SYSTEM_SIZE);
     const systemView = new ZoneSystemViewNode(model, SYSTEM_SIZE);
-    const middleLeft = diagram.right + 30;
+    // Centred between the diagram and the control panel.
+    const middleLeft = (diagram.x + DIAGRAM_WIDTH + controlPanel.left - SYSTEM_SIZE) / 2;
     systemTitle.left = middleLeft;
     systemTitle.top = diagramTitle.top;
     systemView.left = middleLeft;

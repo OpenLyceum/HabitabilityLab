@@ -20,6 +20,7 @@ import type { ZoneEdgesModel } from "../model/ZoneEdgesModel.js";
 export class ZoneEdgesScreenSummaryContent extends ScreenSummaryContent {
   public constructor(model: ZoneEdgesModel) {
     const a11y = StringManager.getInstance().getZoneEdgesA11yStrings();
+    const separatorProperty = StringManager.getInstance().getUnitStrings().decimalSeparatorStringProperty;
     const plain = (value: number, digits: number): string => toPlainText(formatSignificant(value, digits));
 
     super({
@@ -27,10 +28,10 @@ export class ZoneEdgesScreenSummaryContent extends ScreenSummaryContent {
       controlAreaContent: a11y.screenSummary.controlAreaStringProperty,
       currentDetailsContent: new PatternStringProperty(a11y.currentDetailsPatternStringProperty, {
         temperature: new DerivedProperty([model.starTemperatureProperty], (t) => String(roundSymmetric(t))),
-        inner: new DerivedProperty([model.distancesProperty], (d) =>
+        inner: new DerivedProperty([model.distancesProperty, separatorProperty], (d) =>
           plain(d.runawayGreenhouse, ZONE_EDGES_SCREEN_SUMMARY_CONTENT_SETTINGS.PLAIN_DIGITS),
         ),
-        outer: new DerivedProperty([model.distancesProperty], (d) =>
+        outer: new DerivedProperty([model.distancesProperty, separatorProperty], (d) =>
           plain(d.maximumGreenhouse, ZONE_EDGES_SCREEN_SUMMARY_CONTENT_SETTINGS.PLAIN_DIGITS),
         ),
         planet: DerivedProperty.deriveAny(
@@ -38,6 +39,7 @@ export class ZoneEdgesScreenSummaryContent extends ScreenSummaryContent {
             model.selectedPlanetProperty,
             model.selectedStatusProperty,
             a11y.planetDetailsPatternStringProperty,
+            separatorProperty,
             ...zoneStatusDependencies(),
           ],
           () => {

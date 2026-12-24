@@ -17,12 +17,13 @@ import type { EnergyBalanceModel } from "../model/EnergyBalanceModel.js";
 export class EnergyBalanceScreenSummaryContent extends ScreenSummaryContent {
   public constructor(model: EnergyBalanceModel) {
     const a11y = StringManager.getInstance().getEnergyBalanceA11yStrings();
+    const separatorProperty = StringManager.getInstance().getUnitStrings().decimalSeparatorStringProperty;
 
     super({
       playAreaContent: a11y.screenSummary.playAreaStringProperty,
       controlAreaContent: a11y.screenSummary.controlAreaStringProperty,
       currentDetailsContent: new PatternStringProperty(a11y.currentDetailsPatternStringProperty, {
-        starlight: new DerivedProperty([model.starlightProperty], (s) =>
+        starlight: new DerivedProperty([model.starlightProperty, separatorProperty], (s) =>
           toPlainText(formatSignificant(s, ENERGY_BALANCE_SCREEN_SUMMARY_CONTENT_SETTINGS.FORMAT_SIGNIFICANT_DIGITS)),
         ),
         temperature: new DerivedProperty([model.temperatureProperty], (t) => String(roundSymmetric(t))),

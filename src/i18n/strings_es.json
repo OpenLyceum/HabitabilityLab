@@ -8,6 +8,7 @@
     "escape": "Escape"
   },
   "units": {
+    "decimalSeparator": ",",
     "valueUnitsPattern": "{{value}} {{units}}",
     "kelvin": "K",
     "celsius": "°C",
@@ -22,7 +23,17 @@
     "earthRadii": "R<sub>⊕</sub>",
     "earthMasses": "M<sub>⊕</sub>",
     "solarMasses": "M<sub>☉</sub>",
-    "solarRadii": "R<sub>☉</sub>"
+    "solarRadii": "R<sub>☉</sub>",
+    "spoken": {
+      "kelvin": "kelvin",
+      "au": "unidades astronómicas",
+      "earthFlux": "veces la luz estelar que recibe la Tierra",
+      "solarLuminosity": "veces la luminosidad del Sol",
+      "bar": "bar",
+      "kmPerSecond": "kilómetros por segundo",
+      "myr": "millones de años",
+      "gyr": "miles de millones de años"
+    }
   },
   "common": {
     "bodies": {
@@ -203,7 +214,8 @@
     "timeInZonePattern": "Tiempo en la zona conservadora hasta ahora: {{value}}",
     "notLocked": "Todavía sin rotación sincrónica.",
     "engulfed": "La estrella se ha tragado el planeta.",
-    "extrapolated": "Estrella fuera de 2600–7200 K: límites extrapolados.",
+    "extrapolated": "Estrella fuera de 2600–7200 K: límites trazados para el extremo más cercano.",
+    "supernovaNote": "El núcleo de la estrella ha colapsado, probablemente en una supernova. Perder tanta masa de golpe expulsaría a la mayoría de los planetas; este modelo no lo tiene en cuenta.",
     "chzPattern": "Habitable durante los últimos {{duration}}",
     "lockDistance": "Distancia de sincronización",
     "systemTitle": "Vista desde arriba",
@@ -220,7 +232,7 @@
     "explanation1": "Las estrellas brillan más a medida que envejecen en la secuencia principal, así que la zona habitable se aleja. El Sol era un 26 % menos luminoso hace 4600 millones de años y, sin embargo, la Tierra tenía agua líquida: es la <b>paradoja del Sol joven débil</b>, resuelta por un efecto invernadero más fuerte en aquella época.",
     "explanation2": "La <b>zona continuamente habitable</b> (rayada) reúne las distancias que siguieron siendo habitables durante todo el tiempo elegido. La vida necesita una estancia larga para desarrollarse.",
     "explanation3": "Las estrellas ligeras viven mucho más que las pesadas: una enana roja de 0,3 M<sub>☉</sub> permanece en la secuencia principal unos 400 000 millones de años, una estrella de 2 M<sub>☉</sub> unos mil millones. Pero la zona de una enana roja está tan cerca que sus planetas tienen rotación sincrónica y muestran siempre la misma cara a la estrella.",
-    "explanation4": "Cuando una estrella se convierte en gigante pierde masa y las órbitas de sus planetas se ensanchan. Este modelo ignora el frenado por mareas que arrastra los planetas hacia la estrella, así que es generoso: aquí la Tierra sobrevive a las fases gigantes del Sol.",
+    "explanation4": "Cuando una estrella se convierte en gigante pierde masa y las órbitas de sus planetas se ensanchan. Este modelo ignora el frenado por mareas que arrastra los planetas hacia la estrella, así que es generoso: aquí la Tierra sobrevive a las fases gigantes del Sol. Las estrellas que empiezan con unas 8 M<sub>☉</sub> o más terminan en una <b>supernova</b>, que expulsaría a la mayoría de los planetas. El modelo tampoco lo tiene en cuenta, así que la órbita que muestra después no es realista.",
     "lockedPattern": "Rotación síncrona después de unos {{age}}."
   },
   "escape": {
@@ -275,14 +287,14 @@
     "showExoplanets": "Exoplanetas con masa y radio medidos",
     "redDwarfHosts": "Estrella anfitriona por debajo de 4000 K",
     "otherHosts": "Estrella anfitriona más caliente",
-    "shorelineNote": "Las enanas rojas emiten mucha más luz de rayos X y ultravioleta para su brillo, así que la línea probablemente está más arriba para sus planetas.",
+    "shorelineNote": "Las enanas rojas emiten mucha más luz de rayos X y ultravioleta para su brillo, así que sus planetas probablemente necesitan recibir aún menos luz para conservar una atmósfera: para ellos la línea está probablemente más abajo en esta gráfica.",
     "equation": "fracción = erfc(√λ) + 2√(λ/π) e<sup>−λ</sup>,  λ = (v<sub>esc</sub>/v<sub>p</sub>)²",
     "shorelineEquation": "S = (v<sub>esc</sub> / 6,5 km/s)<sup>4</sup>",
     "explanationTitle": "Conservar una atmósfera",
     "explanation1": "Las moléculas de un gas se mueven a velocidades variadas, más rápido cuanto más caliente está el gas y cuanto más ligeras son. Las pocas que superan la <b>velocidad de escape</b> del planeta y van hacia arriba se marchan para siempre, y las demás rellenan la cola rápida: el gas se escapa lentamente.",
     "explanation2": "Regla práctica: un gas se queda durante miles de millones de años si la velocidad de escape es más de seis veces su velocidad típica v<sub>cm</sub>. Con la alta atmósfera caliente de la Tierra (unos 1000 K), la Tierra conserva el nitrógeno, el oxígeno y el agua, pero pierde el hidrógeno y el helio.",
     "explanation3": "El escape térmico no es la única forma de perder aire: el viento solar y la química de la alta atmósfera arrancaron la mayor parte del de Marte. La <b>costa cósmica</b> (Zahnle y Catling 2017) lo resume todo a partir de las observaciones: los cuerpos con atmósfera están donde la velocidad de escape es alta para la luz que reciben; la línea divisoria sigue S ∝ v<sub>esc</sub><sup>4</sup>.",
-    "explanation4": "Aquí la línea se traza a ojo a través del Sistema Solar, como en el artículo original. El JWST no encuentra una atmósfera densa en TRAPPIST-1 b y c, aunque están por encima de ella: la intensa luz de rayos X y ultravioleta de las enanas rojas probablemente sube la línea para sus planetas."
+    "explanation4": "Aquí la línea se traza a ojo a través del Sistema Solar, como en el artículo original. El JWST no encuentra una atmósfera densa en TRAPPIST-1 b y c, aunque están en el lado de las <b>Atmósferas</b>: la intensa luz de rayos X y ultravioleta de las enanas rojas probablemente baja la línea en esta gráfica, hacia menos luz estelar, para sus planetas."
   },
   "a11y": {
     "energyBalance": {
@@ -346,7 +358,8 @@
         "controlArea": "El área de control tiene pares estrella-planeta predefinidos, la masa de la estrella, la distancia inicial del planeta, la duración para la zona continuamente habitable, una ampliación, los controles de tiempo y un botón Restablecer todo.",
         "interactionHint": "Reproduce la vida de la estrella y observa cómo la zona habitable pasa por el planeta."
       },
-      "currentDetailsPattern": "Edad {{age}}. Etapa de la estrella: {{stage}}, con {{luminosity}} veces la luminosidad del Sol. Planeta a {{distance}} UA: {{status}}.",
+      "currentDetailsPattern": "Edad {{age}}. Etapa de la estrella: {{stage}}, con {{luminosity}} veces la luminosidad del Sol. {{planet}}",
+      "planetDetailsPattern": "Planeta a {{distance}} UA: {{status}}.",
       "controls": {
         "preset": "Par estrella-planeta predefinido",
         "starMass": "Masa de la estrella",
@@ -362,7 +375,7 @@
     "escape": {
       "screenSummary": {
         "playArea": "En la vista de moléculas, el área de juego muestra moléculas que suben desde la superficie de un planeta y vuelven a caer o escapan, la distribución de velocidades del gas con la velocidad de escape marcada, y valores. En la vista de la costa cósmica muestra la velocidad de escape frente a la luz estelar para cuerpos del Sistema Solar y exoplanetas, con la línea divisoria.",
-        "controlArea": "El área de control tiene la elección de vista, cuerpos predefinidos, el gas, deslizadores para la velocidad de escape y la temperatura, y un botón Restablecer todo.",
+        "controlArea": "El área de control tiene la elección de vista, cuerpos predefinidos, el gas, deslizadores para la velocidad de escape y la temperatura, los controles de tiempo y un botón Restablecer todo.",
         "interactionHint": "Elige un cuerpo y un gas, y luego sube la temperatura o baja la velocidad de escape hasta que el gas escape."
       },
       "currentDetailsPattern": "{{gas}} a {{temperature}} kelvin con una velocidad de escape de {{escapeSpeed}} kilómetros por segundo: la velocidad de escape es {{ratio}} veces la velocidad típica. {{verdict}}",

@@ -19,6 +19,7 @@ import { Shape } from "scenerystack/kite";
 import { Node, type NodeOptions, Path, Rectangle, RichText } from "scenerystack/scenery";
 import HabitabilityLabColors from "../../HabitabilityLabColors.js";
 import { FONTS } from "../../HabitabilityLabConstants.js";
+import { StringManager } from "../../i18n/StringManager.js";
 import { decimalPlacesForStep, formatSignificant, formatTickValue, niceStep } from "./chartUtils.js";
 
 /** One axis: its range in model units, and whether it is logarithmic and/or reversed. */
@@ -170,6 +171,10 @@ export class ChartFrameNode extends Node {
     ];
     this.redrawAxes();
     placeAxisLabels();
+    // Tick labels are plain strings, so rewrite them when the locale's decimal mark changes.
+    StringManager.getInstance()
+      .getUnitStrings()
+      .decimalSeparatorStringProperty.lazyLink(() => this.redrawAxes());
     if (options.nodeOptions) {
       this.mutate(options.nodeOptions);
     }

@@ -28,8 +28,10 @@ const S_MAX: number = SHORELINE_NODE_SETTINGS.S_MAX;
 /** Hosts cooler than this are drawn as red dwarfs, K. */
 const RED_DWARF_TEMPERATURE: number = SHORELINE_NODE_SETTINGS.RED_DWARF_TEMPERATURE;
 
-/** Label offsets (px) that keep crowded Solar System names apart. */
+/** Label offsets (px) that keep Solar System names clear of each other and of the exoplanet labels. */
 const LABEL_OFFSETS: Partial<Record<string, readonly [number, number]>> = {
+  // On the left, clear of the TRAPPIST-1 c label.
+  venus: [-6, 0],
   io: [-4, 12],
   europa: [-6, 0],
   ganymede: [6, -8],

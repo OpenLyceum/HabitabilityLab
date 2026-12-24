@@ -10,7 +10,8 @@ import { ESCAPE_MODEL_SETTINGS } from "../../HabitabilityLabConstants.js";
  * "v_esc > 6 v_rms" verdict for every gas. A swarm of molecules leaves the
  * surface with Maxwell–Boltzmann speeds and moves radially in the body's
  * gravity, in units of the body's radius and escape speed (r'' = −1/(2r²));
- * slow ones fall back and are re-launched, fast ones leave and are counted.
+ * slow ones fall back and are re-launched, fast ones leave and are counted. Bound
+ * molecules that rise past the top of the view turn back there.
  *
  * Cosmic-shoreline view: Solar System bodies and exoplanets on escape speed
  * against starlight, with the line S = (v_esc / 6.5 km/s)⁴.
@@ -35,6 +36,7 @@ import {
   rmsSpeed,
 } from "../../common/model/escape.js";
 import type { BodyKey } from "../../common/model/planets.js";
+import { TimeModel } from "../../common/TimeModel.js";
 import { ESCAPE_SPEED_RANGE, GAS_TEMPERATURE_RANGE, MOLECULE_COUNT } from "../../HabitabilityLabConstants.js";
 
 export type GasKey = "h2" | "he" | "h2o" | "n2" | "o2" | "co2";
@@ -121,6 +123,9 @@ export class EscapeModel implements TModel {
   public readonly molecules: Molecule[] = [];
   public readonly escapedCountProperty = new NumberProperty(0);
   public readonly moleculesMovedEmitter = new Emitter();
+
+  /** Play/pause for the molecules. */
+  public readonly timer = new TimeModel({ initiallyPlaying: true });
 
   private applyingPreset = false;
 
@@ -236,6 +241,11 @@ export class EscapeModel implements TModel {
           this.launch(molecule);
           break;
         }
+        if (molecule.r >= TOP_RADIUS && molecule.v > 0) {
+          // A bound molecule leaving the view would come back at this height with its speed reversed.
+          // Skip the wait: near the escape speed it is so long that the swarm would empty.
+          molecule.v = -molecule.v;
+        }
       }
     }
     this.moleculesMovedEmitter.emit();
@@ -250,11 +260,12 @@ export class EscapeModel implements TModel {
     this.temperatureProperty.reset();
     this.applyingPreset = false;
     this.showExoplanetsProperty.reset();
+    this.timer.reset();
     this.restartMolecules();
   }
 
   public step(dt: number): void {
-    if (this.viewProperty.value === "molecules") {
+    if (this.viewProperty.value === "molecules" && this.timer.isPlayingProperty.value) {
       this.advance(Math.min(dt, ESCAPE_MODEL_SETTINGS.MAX_FRAME_DT));
     }
   }

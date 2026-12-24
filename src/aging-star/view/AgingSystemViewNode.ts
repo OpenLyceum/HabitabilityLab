@@ -12,7 +12,7 @@ import { AGING_SYSTEM_VIEW_NODE_SETTINGS } from "../../HabitabilityLabConstants.
 import { Multilink } from "scenerystack/axon";
 import { Shape } from "scenerystack/kite";
 import { Circle, Line, Node, Path, Rectangle, Text } from "scenerystack/scenery";
-import { formatAU } from "../../common/view/formatters.js";
+import { formatAU, unitDependencies } from "../../common/view/formatters.js";
 import { StarNode } from "../../common/view/StarNode.js";
 import HabitabilityLabColors from "../../HabitabilityLabColors.js";
 import { AU_M, FONTS, SUN_RADIUS_M } from "../../HabitabilityLabConstants.js";
@@ -48,14 +48,14 @@ export class AgingSystemViewNode extends Node {
     opacity: AGING_SYSTEM_VIEW_NODE_SETTINGS.CHZ_RING_OPACITY,
   });
   private readonly lockCircle = new Circle(1, {
-    stroke: HabitabilityLabColors.tidalLockColorProperty,
+    stroke: HabitabilityLabColors.spaceTidalLockColorProperty,
     lineWidth: AGING_SYSTEM_VIEW_NODE_SETTINGS.LOCK_CIRCLE_LINE_WIDTH,
     lineDash: [AGING_SYSTEM_VIEW_NODE_SETTINGS.LOCK_CIRCLE_LINE_DASH_DASH, 4],
   });
   private readonly orbit = new Circle(1, { stroke: HabitabilityLabColors.orbitColorProperty, lineWidth: 1 });
   private readonly planet = new Circle(AGING_SYSTEM_VIEW_NODE_SETTINGS.PLANET_RADIUS, {
     fill: HabitabilityLabColors.planetColorProperty,
-    stroke: HabitabilityLabColors.selectedColorProperty,
+    stroke: HabitabilityLabColors.spaceSelectedColorProperty,
     lineWidth: 1,
   });
   private readonly engulfedMark = new Path(
@@ -124,6 +124,7 @@ export class AgingSystemViewNode extends Node {
         model.planetDistanceProperty,
         model.starProperty,
         model.engulfedProperty,
+        ...unitDependencies(),
       ],
       () => this.redraw(),
     );

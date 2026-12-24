@@ -19,6 +19,7 @@ export class EscapeScreenSummaryContent extends ScreenSummaryContent {
     const stringManager = StringManager.getInstance();
     const a11y = stringManager.getEscapeA11yStrings();
     const strings = stringManager.getEscapeStrings();
+    const separatorProperty = stringManager.getUnitStrings().decimalSeparatorStringProperty;
     const gasNames = strings.gases;
 
     const moleculeDetails = new PatternStringProperty(a11y.currentDetailsPatternStringProperty, {
@@ -26,10 +27,10 @@ export class EscapeScreenSummaryContent extends ScreenSummaryContent {
         toPlainText(gasNames[`${model.gasProperty.value}StringProperty`].value),
       ),
       temperature: new DerivedProperty([model.temperatureProperty], (t) => String(roundSymmetric(t))),
-      escapeSpeed: new DerivedProperty([model.escapeSpeedProperty], (v) =>
+      escapeSpeed: new DerivedProperty([model.escapeSpeedProperty, separatorProperty], (v) =>
         formatSignificant(v, ESCAPE_SCREEN_SUMMARY_CONTENT_SETTINGS.MOLECULE_DETAILS_DIGITS),
       ),
-      ratio: DerivedProperty.deriveAny([model.escapeSpeedProperty, model.rmsSpeedProperty], () =>
+      ratio: DerivedProperty.deriveAny([model.escapeSpeedProperty, model.rmsSpeedProperty, separatorProperty], () =>
         formatSignificant(
           model.escapeSpeedProperty.value / model.rmsSpeedProperty.value,
           ESCAPE_SCREEN_SUMMARY_CONTENT_SETTINGS.MOLECULE_DETAILS_DIGITS,

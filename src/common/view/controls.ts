@@ -23,7 +23,6 @@ import {
 } from "scenerystack/axon";
 import { Range } from "scenerystack/dot";
 import { combineOptions } from "scenerystack/phet-core";
-import { StringUtils } from "scenerystack/phetcommon";
 import { HBox, type Node, RichText, Text, VBox } from "scenerystack/scenery";
 import { InfoButton, NumberControl, type NumberControlOptions, PhetFont } from "scenerystack/scenery-phet";
 import { Dialog } from "scenerystack/sim";
@@ -36,11 +35,14 @@ import {
   HABITABILITY_LAB_CHECKBOX_OPTIONS,
   HABITABILITY_LAB_NUMBER_CONTROL_OPTIONS,
 } from "../HabitabilityLabControlOptions.js";
-import { formatSignificant } from "./chartUtils.js";
+import { formatSignificant, toPlainText } from "./chartUtils.js";
+import { valueWithUnits } from "./formatters.js";
 
 export type CreateNumberControlOptions = {
   /** Localized unit symbol appended after the value (rich text, e.g. M<sub>J</sub>). */
   unitsProperty?: TReadOnlyProperty<string>;
+  /** The units in words for screen readers, e.g. "astronomical units" (default: the symbol without markup). */
+  spokenUnitsProperty?: TReadOnlyProperty<string>;
   /** Significant figures of the readout (default 3). */
   significantFigures?: number;
   /** Arrow-button step; in decades on a logarithmic control (default 1/100 of the range, or 0.02 decade). */
@@ -68,17 +70,26 @@ const roundToFigures = (value: number, significantFigures: number): number =>
 
 /**
  * A log₁₀ proxyProperty of `property` for a logarithmic slider, kept in step both ways.
- * A value the proxyProperty sets is rounded to the readout's figures and kept in range.
+ * A value the proxyProperty sets is rounded to the readout's figures and kept in range, and the
+ * proxyProperty then moves to the rounded value, so the slider always matches the readout. A slider
+ * step must exceed half a unit in the last figure, or the rounding would undo it.
  */
-function createLogarithmicProxy(property: PhetioProperty<number>, range: Range, figures: number): NumberProperty {
+export function createLogarithmicProxy(
+  property: PhetioProperty<number>,
+  range: Range,
+  figures: number,
+): NumberProperty {
   const proxyProperty = new NumberProperty(Math.log10(property.value), {
     range: new Range(Math.log10(range.min), Math.log10(range.max)),
+    // Its own listener moves it to the rounded value.
+    reentrant: true,
   });
   let updating = false;
   proxyProperty.lazyLink((log) => {
     if (!updating) {
       updating = true;
       property.value = range.constrainValue(roundToFigures(10 ** log, figures));
+      proxyProperty.value = proxyProperty.range.constrainValue(Math.log10(property.value));
       updating = false;
     }
   });
@@ -117,14 +128,21 @@ export function createNumberControl(
       : enabledRangeProperty;
 
   const unitsProperty = options.unitsProperty;
+  const formatNumber = (controlled: number): string =>
+    formatSignificant(roundToFigures(toValue(controlled), figures), figures);
   const format = (controlled: number): string => {
-    const text = formatSignificant(roundToFigures(toValue(controlled), figures), figures);
+    const text = formatNumber(controlled);
     if (!unitsProperty) {
       return text;
     }
-    return options.compactUnits
-      ? `${text}${unitsProperty.value}`
-      : StringUtils.fillIn(units.valueUnitsPatternStringProperty.value, { value: text, units: unitsProperty.value });
+    return options.compactUnits ? `${text}${unitsProperty.value}` : valueWithUnits(text, unitsProperty.value);
+  };
+
+  // What a screen reader hears: no rich-text markup, and the units in words.
+  const spokenUnitsProperty = options.spokenUnitsProperty ?? unitsProperty;
+  const formatSpoken = (controlled: number): string => {
+    const text = formatNumber(controlled);
+    return toPlainText(spokenUnitsProperty ? valueWithUnits(text, spokenUnitsProperty.value) : text);
   };
 
   return new NumberControl(
@@ -151,10 +169,16 @@ export function createNumberControl(
             maxWidth: CONTROLS_SETTINGS.CREATE_NUMBER_CONTROL_MAX_WIDTH_VARIANT_2,
           },
           backgroundFill: HabitabilityLabColors.controlSurfaceColorProperty,
-          numberFormatter: format,
-          numberFormatterDependencies: unitsProperty
-            ? [unitsProperty, units.valueUnitsPatternStringProperty]
-            : [units.valueUnitsPatternStringProperty],
+          numberFormatter: (controlled) => ({
+            visualString: format(controlled),
+            accessibleString: formatSpoken(controlled),
+          }),
+          numberFormatterDependencies: [
+            units.valueUnitsPatternStringProperty,
+            units.decimalSeparatorStringProperty,
+            ...(unitsProperty ? [unitsProperty] : []),
+            ...(options.spokenUnitsProperty ? [options.spokenUnitsProperty] : []),
+          ],
           maxWidth: CONTROLS_SETTINGS.CREATE_NUMBER_CONTROL_MAX_WIDTH_VARIANT_3,
           minBackgroundWidth: 100,
         },

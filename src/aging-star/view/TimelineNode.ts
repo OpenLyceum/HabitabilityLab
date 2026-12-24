@@ -11,17 +11,11 @@ import { TIMELINE_NODE_SETTINGS } from "../../HabitabilityLabConstants.js";
 
 import { DerivedProperty, Multilink, type TReadOnlyProperty } from "scenerystack/axon";
 import { Shape } from "scenerystack/kite";
-import {
-  DragListener,
-  KeyboardDragListener,
-  Node,
-  Path,
-  Rectangle,
-  type SceneryEvent,
-  Text,
-} from "scenerystack/scenery";
-import { mainSequenceEndMyr } from "../../common/model/stellarTracks.js";
+import { DragListener, Node, type NodeOptions, Path, Rectangle, type SceneryEvent, Text } from "scenerystack/scenery";
+import { AccessibleSlider, type AccessibleSliderOptions } from "scenerystack/sun";
+import { mainSequenceEndMyr, sampleTrack } from "../../common/model/stellarTracks.js";
 import { ChartFrameNode } from "../../common/view/ChartFrameNode.js";
+import { formatSpokenAge, spokenAgeDependencies } from "../../common/view/formatters.js";
 import { zoneStatusColor } from "../../common/view/zoneStatusView.js";
 import HabitabilityLabColors from "../../HabitabilityLabColors.js";
 import { FONTS, SUN_AGE_MYR, UNIVERSE_AGE_MYR } from "../../HabitabilityLabConstants.js";
@@ -31,7 +25,9 @@ import type { AgingStarModel, HistoryRow } from "../model/AgingStarModel.js";
 const STRIP_HEIGHT: number = TIMELINE_NODE_SETTINGS.STRIP_HEIGHT;
 const STRIP_GAP: number = TIMELINE_NODE_SETTINGS.STRIP_GAP;
 
-/** Keyboard step of the cursor, as a fraction of the window (Shift: a fifth of it). */
+const AccessibleSliderNode = AccessibleSlider(Node, 0);
+
+/** Keyboard step of the cursor, as a fraction of the window (Shift: a fifth of it; Page Up/Down: ten of them). */
 const KEYBOARD_STEP = 1 / 200;
 
 export class TimelineNode extends Node {
@@ -71,8 +67,14 @@ export class TimelineNode extends Node {
     const redraw = (): void => {
       const window = model.windowProperty.value;
       const history = model.historyProperty.value;
-      const rows = history.rows.filter((r) => r.star.ageMyr >= window.min && r.star.ageMyr <= window.max);
-      const luminosities = rows.map((r) => r.star.luminosity);
+      const rows = history.rows.filter((r) => r.star.ageMyr > window.min && r.star.ageMyr < window.max);
+      // Sampling both ends makes the curve span the window even where the table is sparse.
+      const stars = [
+        sampleTrack(model.trackProperty.value, window.min),
+        ...rows.map((r) => r.star),
+        sampleTrack(model.trackProperty.value, window.max),
+      ];
+      const luminosities = stars.map((star) => star.luminosity);
       const lMin = Math.max(1e-5, Math.min(...luminosities) / 1.5);
       const lMax = Math.max(...luminosities) * 1.5;
       const scale = usesGyr() ? 1000 : 1;
@@ -80,7 +82,7 @@ export class TimelineNode extends Node {
         { min: window.min / scale, max: window.max / scale },
         { min: 10 ** Math.floor(Math.log10(lMin)), max: 10 ** Math.ceil(Math.log10(lMax)), log: true },
       );
-      curve.shape = chart.polyline(rows.map((r) => [r.star.ageMyr / scale, r.star.luminosity] as const));
+      curve.shape = chart.polyline(stars.map((star) => [star.ageMyr / scale, star.luminosity] as const));
 
       // Status strip: one rectangle per run of equal status.
       for (const child of strip.children) {
@@ -182,11 +184,23 @@ export class TimelineNode extends Node {
         ),
       },
     );
-    const cursorNode = new Node({
+    const cursorOptions: AccessibleSliderOptions & NodeOptions = {
       children: [handle],
-      tagName: "div",
-      focusable: true,
+      valueProperty: model.ageProperty,
+      enabledRangeProperty: model.windowProperty,
+      startDrag: () => {
+        model.timer.isPlayingProperty.value = false;
+      },
+      pdomCreateAriaValueText: () => formatSpokenAge(model.ageProperty.value),
+      pdomDependencies: spokenAgeDependencies(),
       accessibleName: a11y.controls.ageStringProperty,
+      accessibleHelpText: StringManager.getInstance().getCommonStrings().keyboardHelp.moveAgeStringProperty,
+    };
+    const cursorNode = new AccessibleSliderNode(cursorOptions);
+    model.windowProperty.link((window) => {
+      cursorNode.keyboardStep = KEYBOARD_STEP * window.getLength();
+      cursorNode.shiftKeyboardStep = cursorNode.keyboardStep / 5;
+      cursorNode.pageKeyboardStep = cursorNode.keyboardStep * 10;
     });
     this.cursorNode = cursorNode;
     Multilink.multilink([model.ageProperty, model.windowProperty], (age) => {
@@ -207,17 +221,6 @@ export class TimelineNode extends Node {
     };
     pressArea.addInputListener(new DragListener({ press: setFromPointer, drag: setFromPointer }));
     handle.addInputListener(new DragListener({ press: setFromPointer, drag: setFromPointer }));
-    cursorNode.addInputListener(
-      new KeyboardDragListener({
-        dragDelta: 1,
-        shiftDragDelta: 0.2,
-        drag: (_event, listener) => {
-          const window = model.windowProperty.value;
-          model.timer.isPlayingProperty.value = false;
-          model.setAge(model.ageProperty.value + listener.modelDelta.x * KEYBOARD_STEP * window.getLength());
-        },
-      }),
-    );
 
     chart.plotLayer.children = [curve];
     chart.overlayLayer.children = [strip, markers, pressArea, cursorLine, cursorNode];

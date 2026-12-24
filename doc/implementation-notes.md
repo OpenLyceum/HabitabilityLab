@@ -45,14 +45,16 @@ the preferences dialog and the four screens that display equations (`EnergyBalan
   all four zone edges in 16 subdivisions of each track interval and resolves sign-changing brackets
   with 48 bisections on `sampleTrack`. Crossing rows split the timeline strip and cumulative zone
   residence at the same ages; a row's status describes the interval following it. The history also
-  records engulfment age (R★ ≥ d) and lock age (age ≥ t_lock(d, M), resolved between samples).
+  records engulfment age (R★ ≥ d) and lock age (age ≥ t_lock(d, M)), both resolved between samples;
+  the engulfment age is a row of its own, and a planet engulfed first never counts as locked.
   Readouts interpolate within it; the continuously habitable zone scans rows in
   the window. The top view eases its scale towards the outer edge or the planet (3 s⁻¹), but jumps
   when the track or distance changes. The timeline window is the whole life, or from 90 % of the
   main sequence when zoomed; playback crosses the window in 40 s.
 - **Escape swarm.** 160 molecules, velocity-Verlet in r'' = −1/(2r²) with time scaled so a
   typical hop takes 1.6 s; molecules returning to the surface are relaunched with a fresh speed,
-  escapers are counted at r = 3 R. Any change of gas, speed or temperature restarts the swarm.
+  escapers are counted at r = 3 R, and bound molecules crossing 3 R have their speed reversed there so
+  the swarm does not thin out. Any change of gas, speed or temperature restarts the swarm.
   `log10FractionFasterThan` switches to the asymptotic form above λ = 600 to stay finite.
 - **Planet data extracted, not fetched.** `scripts/extract-planets.ts` reads ExoplanetsDatabase's
   snapshot from the sibling checkout and fails if the snapshot lacks limit flags, so a stale
@@ -61,6 +63,15 @@ the preferences dialog and the four screens that display equations (`EnergyBalan
   (one 480 KB line) and excluded from Biome; do not reformat it.
 - **Strings bound to text.** Never set `.string` on a `Text`/`RichText` created from a localized
   `StringProperty`: it writes through to the shared property. Value labels start from `""`.
+
+- **Chart placement.** Views place a chart by its `x` (the plot's own left edge), not `left`, which
+  includes the axis labels and changes with them.
+- **Log sliders** round to the readout's figures and then move to the rounded value
+  (`createLogarithmicProxy`), so slider and readout always agree and Reset All moves both. The step
+  must stay larger than the rounding.
+- **Decimal marks** come from `units.decimalSeparator` through `formatSignificant` and
+  `formatTickValue`. Anything that shows their output must depend on that Property
+  (`unitDependencies()` includes it).
 
 ## Testing
 
@@ -74,4 +85,6 @@ the preferences dialog and the four screens that display equations (`EnergyBalan
   of the sim).
 - `tests/viewRegressions.test.ts` keeps the timeline and localized strings alive while checking
   that replaced milestone labels are collected, and checks extreme temperatures against the real
-  history chart and the thermometer's supported range.
+  history chart and the thermometer's supported range. It also checks chart placement against the control
+  panels, the zoomed luminosity curve, log-slider steps and reset, slider value text, and the Aging Star
+  responses.

@@ -84,7 +84,8 @@ export class EnergyBarsNode extends VBox {
       },
     );
     const scaleText = new Text("", { font: FONTS.SMALL, fill: HabitabilityLabColors.mutedTextColorProperty });
-    scaleProperty.link((scale) => {
+    const separatorProperty = StringManager.getInstance().getUnitStrings().decimalSeparatorStringProperty;
+    Multilink.multilink([scaleProperty, separatorProperty], (scale) => {
       scaleText.string = `0–${formatSignificant(scale, ENERGY_BARS_NODE_SETTINGS.SCALE_TEXT_DIGITS)}`;
     });
     const bars = new Node({ children: [baseline, absorbedBar, emittedBar] });

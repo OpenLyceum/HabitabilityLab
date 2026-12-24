@@ -12,7 +12,7 @@ import type { TReadOnlyProperty } from "scenerystack/axon";
 import { StringUtils } from "scenerystack/phetcommon";
 import { StringManager } from "../../i18n/StringManager.js";
 import type { BodyKey } from "../model/planets.js";
-import { formatSignificant } from "./chartUtils.js";
+import { formatSignificant, toPlainText } from "./chartUtils.js";
 
 /** "{{value}} {{units}}" with the localized pattern. */
 export function valueWithUnits(value: string, units: string): string {
@@ -74,12 +74,36 @@ export function formatAge(myr: number): string {
       );
 }
 
+/** An age for screen readers, with the units in words: "4.6 billion years". */
+export function formatSpokenAge(myr: number): string {
+  const spoken = StringManager.getInstance().getUnitStrings().spoken;
+  const inGyr = myr >= 1000;
+  return toPlainText(
+    valueWithUnits(
+      formatSignificant(inGyr ? myr / 1000 : myr, FORMATTERS_SETTINGS.FORMAT_AGE_DIGITS),
+      (inGyr ? spoken.gyrStringProperty : spoken.myrStringProperty).value,
+    ),
+  );
+}
+
+/** The StringProperties {@link formatSpokenAge} reads. */
+export function spokenAgeDependencies(): TReadOnlyProperty<string>[] {
+  const units = StringManager.getInstance().getUnitStrings();
+  return [
+    units.valueUnitsPatternStringProperty,
+    units.decimalSeparatorStringProperty,
+    units.spoken.myrStringProperty,
+    units.spoken.gyrStringProperty,
+  ];
+}
+
 /** The unit StringProperties a formatter reads, for DerivedProperty dependencies. */
 export function unitDependencies(): TReadOnlyProperty<string>[] {
   const strings = StringManager.getInstance();
   const units = strings.getUnitStrings();
   return [
     units.valueUnitsPatternStringProperty,
+    units.decimalSeparatorStringProperty,
     units.kelvinStringProperty,
     units.celsiusStringProperty,
     units.earthFluxStringProperty,
@@ -116,5 +140,5 @@ export function formatPowerFraction(log10: number): string {
     mantissa = 1;
     shown += 1;
   }
-  return `${mantissa} × 10<sup>${String(shown).replace("-", "−")}</sup>`;
+  return `${formatSignificant(mantissa)} × 10<sup>${String(shown).replace("-", "−")}</sup>`;
 }

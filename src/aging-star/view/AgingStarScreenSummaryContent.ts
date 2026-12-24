@@ -4,7 +4,7 @@ import { AGING_STAR_SCREEN_SUMMARY_CONTENT_SETTINGS } from "../../HabitabilityLa
  *
  * The accessible screen summary for the Aging Star screen. Its current-details
  * paragraph stays live: the age, the star's stage and luminosity, and the
- * planet's distance and zone status.
+ * planet's distance and zone status, or its end.
  */
 
 import { DerivedProperty, PatternStringProperty } from "scenerystack/axon";
@@ -23,6 +23,17 @@ export class AgingStarScreenSummaryContent extends ScreenSummaryContent {
     const stageNames = strings.stage;
     const plain = (value: number, digits: number): string => toPlainText(formatSignificant(value, digits));
 
+    const separatorProperty = stringManager.getUnitStrings().decimalSeparatorStringProperty;
+    const planetDetails = new PatternStringProperty(a11y.planetDetailsPatternStringProperty, {
+      distance: new DerivedProperty([model.planetDistanceProperty, separatorProperty], (d) =>
+        plain(d, AGING_STAR_SCREEN_SUMMARY_CONTENT_SETTINGS.PLAIN_DIGITS),
+      ),
+      status: DerivedProperty.deriveAny(
+        [model.statusProperty, ...zoneStatusDependencies()],
+        () => zoneStatusStringProperty(model.statusProperty.value).value,
+      ),
+    });
+
     super({
       playAreaContent: a11y.screenSummary.playAreaStringProperty,
       controlAreaContent: a11y.screenSummary.controlAreaStringProperty,
@@ -34,18 +45,19 @@ export class AgingStarScreenSummaryContent extends ScreenSummaryContent {
           [model.stageProperty, ...Object.values(stageNames)],
           () => stageNames[`${model.stageProperty.value}StringProperty`].value,
         ),
-        luminosity: new DerivedProperty([model.starProperty], (star) =>
+        luminosity: new DerivedProperty([model.starProperty, separatorProperty], (star) =>
           plain(star.luminosity, AGING_STAR_SCREEN_SUMMARY_CONTENT_SETTINGS.LUMINOSITY_PLAIN_DIGITS),
         ),
-        distance: new DerivedProperty([model.planetDistanceProperty], (d) =>
-          plain(d, AGING_STAR_SCREEN_SUMMARY_CONTENT_SETTINGS.PLAIN_DIGITS),
-        ),
-        status: DerivedProperty.deriveAny(
-          [model.statusProperty, model.engulfedProperty, strings.engulfedStringProperty, ...zoneStatusDependencies()],
-          () =>
-            model.engulfedProperty.value
-              ? strings.engulfedStringProperty.value
-              : zoneStatusStringProperty(model.statusProperty.value).value,
+        planet: new DerivedProperty(
+          [
+            model.engulfedProperty,
+            model.coreCollapsedProperty,
+            strings.engulfedStringProperty,
+            strings.supernovaNoteStringProperty,
+            planetDetails,
+          ],
+          (engulfed, collapsed, engulfedText, supernovaNote, details) =>
+            engulfed ? engulfedText : collapsed ? `${details} ${supernovaNote}` : details,
         ),
       }),
       interactionHintContent: a11y.screenSummary.interactionHintStringProperty,

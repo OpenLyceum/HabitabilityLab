@@ -9,11 +9,11 @@ import { ZONE_SYSTEM_VIEW_NODE_SETTINGS } from "../../HabitabilityLabConstants.j
  * Sun's.
  */
 
-import { Multilink } from "scenerystack/axon";
+import { Multilink, NumberProperty } from "scenerystack/axon";
 import { Shape } from "scenerystack/kite";
 import { Circle, FireListener, Line, Node, Path, Rectangle, Text } from "scenerystack/scenery";
 import { starRadius } from "../../common/model/habitableZone.js";
-import { formatAU } from "../../common/view/formatters.js";
+import { formatAU, unitDependencies } from "../../common/view/formatters.js";
 import { StarNode } from "../../common/view/StarNode.js";
 import HabitabilityLabColors from "../../HabitabilityLabColors.js";
 import { AU_M, FONTS, SUN_RADIUS_M } from "../../HabitabilityLabConstants.js";
@@ -54,6 +54,7 @@ export class ZoneSystemViewNode extends Node {
       stroke: HabitabilityLabColors.spaceTextColorProperty,
       lineWidth: ZONE_SYSTEM_VIEW_NODE_SETTINGS.SCALE_BAR_LINE_WIDTH,
     });
+    const scaleBarAUProperty = new NumberProperty(1);
     const scaleText = new Text("", { font: FONTS.SMALL, fill: HabitabilityLabColors.spaceTextColorProperty });
 
     Multilink.multilink(
@@ -95,7 +96,7 @@ export class ZoneSystemViewNode extends Node {
             fill: planet.bodyKey
               ? HabitabilityLabColors.earthColorProperty
               : HabitabilityLabColors.exoplanetColorProperty,
-            stroke: isSelected ? HabitabilityLabColors.selectedColorProperty : null,
+            stroke: isSelected ? HabitabilityLabColors.spaceSelectedColorProperty : null,
             lineWidth: ZONE_SYSTEM_VIEW_NODE_SETTINGS.DOT_LINE_WIDTH,
             x: r * Math.cos(angle),
             y: r * Math.sin(angle),
@@ -111,16 +112,25 @@ export class ZoneSystemViewNode extends Node {
               },
             }),
           );
-          return new Node({ children: [orbit, dot] });
+          const outline = new Circle(ZONE_SYSTEM_VIEW_NODE_SETTINGS.SELECTION_OUTLINE_RADIUS, {
+            stroke: HabitabilityLabColors.spaceColorProperty,
+            lineWidth: ZONE_SYSTEM_VIEW_NODE_SETTINGS.SELECTION_OUTLINE_LINE_WIDTH,
+            translation: dot.translation,
+            visible: isSelected,
+            pickable: false,
+          });
+          return new Node({ children: [orbit, outline, dot] });
         });
 
-        const barAU = niceFloor(farthest / 3);
-        scaleBar.setLine(12, size - 14, 12 + barAU * pxPerAU, size - 14);
-        scaleText.string = formatAU(barAU);
-        scaleText.left = ZONE_SYSTEM_VIEW_NODE_SETTINGS.LEFT_LEFT;
-        scaleText.bottom = size - ZONE_SYSTEM_VIEW_NODE_SETTINGS.BOTTOM_OFFSET;
+        scaleBarAUProperty.value = niceFloor(farthest / 3);
+        scaleBar.setLine(12, size - 14, 12 + scaleBarAUProperty.value * pxPerAU, size - 14);
       },
     );
+    Multilink.multilinkAny([scaleBarAUProperty, ...unitDependencies()], () => {
+      scaleText.string = formatAU(scaleBarAUProperty.value);
+      scaleText.left = ZONE_SYSTEM_VIEW_NODE_SETTINGS.LEFT_LEFT;
+      scaleText.bottom = size - ZONE_SYSTEM_VIEW_NODE_SETTINGS.BOTTOM_OFFSET;
+    });
 
     this.children = [background, rings, orbits, star, scaleBar, scaleText];
     this.clipArea = Shape.rect(0, 0, size, size);

@@ -9,6 +9,13 @@ import { CHART_UTILS_SETTINGS } from "../../HabitabilityLabConstants.js";
  */
 
 import { toFixed } from "scenerystack/dot";
+import { StringManager } from "../../i18n/StringManager.js";
+
+/** Writes a plain JavaScript number with a true minus sign and the locale's decimal mark ("0.85" or "0,85"). */
+const localizeNumber = (text: string): string =>
+  text
+    .replace("-", "−")
+    .replace(".", StringManager.getInstance().getUnitStrings().decimalSeparatorStringProperty.value);
 
 /**
  * Pick a "nice" step (1, 2, or 5 × 10ⁿ) that yields roughly `targetDivisions`
@@ -47,12 +54,13 @@ export const formatTickValue = (value: number, decimalPlaces: number): string =>
   }
   // −0 formats as "-0", which reads as an error rather than as zero.
   const text = toFixed(value === 0 ? 0 : value, decimalPlaces);
-  return text.replace("-", "−");
+  return localizeNumber(text);
 };
 
 /**
  * Format to `digits` significant figures, dropping trailing zeros, with a true
- * minus sign. Large and tiny values use plain decimals down to 10⁻⁴; anything
+ * minus sign and the locale's decimal mark (so a caller that keeps the text up to
+ * date must depend on `units.decimalSeparatorStringProperty`). Large and tiny values use plain decimals down to 10⁻⁴; anything
  * smaller is written in scientific notation with a superscript exponent
  * (rich text).
  */
@@ -67,9 +75,9 @@ export const formatSignificant = (value: number, digits: number = CHART_UTILS_SE
   if (magnitude < 1e-4) {
     const exponent = Math.floor(Math.log10(magnitude));
     const mantissa = Number((value / 10 ** exponent).toPrecision(digits));
-    return `${String(mantissa).replace("-", "−")} × 10<sup>${String(exponent).replace("-", "−")}</sup>`;
+    return `${localizeNumber(String(mantissa))} × 10<sup>${String(exponent).replace("-", "−")}</sup>`;
   }
-  return String(Number(value.toPrecision(digits))).replace("-", "−");
+  return localizeNumber(String(Number(value.toPrecision(digits))));
 };
 
 /** Strips rich-text markup for screen-reader text: "2 × 10<sup>−5</sup>" becomes "2 × 10^-5". */

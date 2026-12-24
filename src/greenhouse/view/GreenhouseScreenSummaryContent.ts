@@ -19,6 +19,7 @@ export class GreenhouseScreenSummaryContent extends ScreenSummaryContent {
     const stringManager = StringManager.getInstance();
     const a11y = stringManager.getGreenhouseA11yStrings();
     const strings = stringManager.getGreenhouseStrings();
+    const separatorProperty = stringManager.getUnitStrings().decimalSeparatorStringProperty;
 
     super({
       playAreaContent: a11y.screenSummary.playAreaStringProperty,
@@ -26,7 +27,7 @@ export class GreenhouseScreenSummaryContent extends ScreenSummaryContent {
       currentDetailsContent: new PatternStringProperty(a11y.currentDetailsPatternStringProperty, {
         bare: new DerivedProperty([model.equilibriumTemperatureProperty], (t) => String(roundSymmetric(t))),
         surface: new DerivedProperty([model.surfaceTemperatureProperty], (t) => String(roundSymmetric(t))),
-        pressure: new DerivedProperty([model.pressureProperty], (bar) =>
+        pressure: new DerivedProperty([model.pressureProperty, separatorProperty], (bar) =>
           toPlainText(formatSignificant(bar, GREENHOUSE_SCREEN_SUMMARY_CONTENT_SETTINGS.FORMAT_SIGNIFICANT_DIGITS)),
         ),
         verdict: new DerivedProperty(

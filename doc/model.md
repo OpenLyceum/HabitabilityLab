@@ -229,7 +229,7 @@ Values between samples are interpolated linearly. The Sun's track gives L = 0.74
 At each age the Kopparapu edges (screen 3) are recomputed from the star's current L and T★.
 This replaces HabitableZones' fixed √L scaling with edges that also depend on temperature. When
 T★ leaves 2600–7200 K (giants and hot stars), it is clamped to the nearest bound and a note says
-the edges are extrapolated.
+the edges are drawn for the nearest limit.
 
 **Continuously habitable zone (CHZ).** The distances that stayed inside the conservative zone
 for the whole of the last Δt (choices 1, 2, 4 Gyr), ending at the current age:
@@ -258,7 +258,14 @@ luminosity, temperature and widening orbit as the live readouts. The timeline st
 time use these crossing ages, so time stops accumulating when the planet leaves the conservative
 zone and resumes only if it re-enters it.
 
-**Engulfment.** The planet is destroyed when the star's radius reaches its orbit, R(t) ≥ d(t).
+The rule holds for slow mass loss only. The 8, 15 and 30 M☉ tracks end in a core collapse, when a
+star sheds much of its mass at once. Losing more than half the mass suddenly unbinds a planet on a
+circular orbit, and the explosion itself is not modelled. The orbit drawn after a collapse is
+therefore not realistic; a note on the screen and the explanation dialog say so.
+
+**Engulfment.** The planet is destroyed when the star's radius reaches its orbit, R(t) ≥ d(t). The
+age is resolved between the stellar-track samples, like the zone crossings. Readouts of the planet's
+orbit, starlight, temperature and locking are hidden from then on.
 Tidal drag, which pulls planets in before the star reaches them (e.g. Schröder & Smith 2008), is
 ignored, so the screen is generous: in this model Earth and Venus survive the Sun's giant phases.
 The doc and an info note say so.
@@ -331,7 +338,9 @@ gas stays for billions of years if v_esc > 6 v_rms (v_rms = √(3kT/m)), equival
 **Animation:** molecules leave the surface with speeds drawn from the 3-D Maxwell–Boltzmann
 distribution and move radially in the planet's gravity, in units of the planet's radius and
 escape speed (r'' = −v_esc²R / (2r²)). Slow ones arc back, those with v ≥ v_esc leave the frame
-and are counted once they reach 3 R. Speeds are true (in units of v_esc); instead, height is drawn
+and are counted once they reach 3 R. A bound molecule that rises past 3 R turns back there with its
+speed reversed, which is its state when it would return; without this, molecules just under the escape
+speed would stay out of view for so long that the swarm would thin out. Speeds are true (in units of v_esc); instead, height is drawn
 on a stretched logarithmic scale tied to the gas's typical hop, with ticks giving the true height in
 body radii, and time is scaled so a typical hop takes about 1.6 s. The escaping fraction shown is
 the analytic one, not the sample count (160 molecules could not resolve tails of 10⁻¹⁰).
@@ -370,19 +379,22 @@ S_shoreline = (v_esc / 6.5 km s⁻¹)⁴   S⊕
 ```
 
 a normalisation chosen so that the line passes between Titan (atmosphere) and Ganymede and
-Callisto (none) and just above Mars; the published line is drawn by eye in the same way. Bodies
+Callisto (none) and close to Mars, which falls just on the bare-rock side (1.2 times the line's
+starlight). Starlight is plotted upwards, so bodies above the line are on the bare-rock side and
+bodies below it on the atmosphere side; the published line is drawn by eye in the same way. Bodies
 plotted: the eight planets, the Moon, Io, Europa, Ganymede, Callisto, Titan, Triton and Pluto
 (filled if they have an atmosphere, following Zahnle & Catling's classification), plus exoplanets
 from the snapshot under 4 R⊕ whose mass and radius were both measured (not estimated by the
 archive, mass not a minimum M sin i), coloured by host-star temperature. Among rocky planets of
-red dwarfs observed in thermal emission, LHS 3844 b (no thick atmosphere, Spitzer) sits well
-below the line, GJ 1132 b and GJ 486 b on it, and TRAPPIST-1 b and c above it even
-though JWST found no thick CO₂ atmosphere on them — a sign that the line is higher for red
+red dwarfs observed in thermal emission, LHS 3844 b (no thick atmosphere, Spitzer) sits on the
+bare-rock side at 2.5 times the line's starlight, GJ 1132 b and GJ 486 b on the line, and
+TRAPPIST-1 b and c on the atmosphere side (0.31 and 0.18 of the line's starlight) even though JWST
+found no thick CO₂ atmosphere on them — a sign that the line lies at lower starlight for red
 dwarfs (next paragraph).
 
 **Simplification:** the line uses total starlight. Red dwarfs give their planets a larger share of
 high-energy (XUV) radiation, and for much longer, which drives escape; an info note says the line
-probably lies higher (worse) for planets of red dwarfs.
+probably lies at lower starlight, so lower on the chart, for planets of red dwarfs.
 
 ## Real-planet data
 
@@ -411,7 +423,7 @@ Each screen's own simplifications are given above. Across the sim:
   engulfment ignores tidal drag; the tidal-lock time is an order-of-magnitude estimate.
 - Escape is thermal (Jeans) only; the cosmic shoreline is an empirical line normalised by eye and
   uses total, not XUV, starlight.
-- Being "inside the zone" or "above the shoreline" means only that liquid water or an atmosphere is
+- Being "inside the zone" or "on the atmosphere side of the shoreline" means only that liquid water or an atmosphere is
   possible; the sim does not say whether a planet has water.
 
 ## References

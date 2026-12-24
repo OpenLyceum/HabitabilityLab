@@ -96,7 +96,8 @@ export class MoleculesNode extends Node {
       });
     };
     model.moleculesMovedEmitter.addListener(moveDots);
-    Multilink.multilink([model.mostProbableSpeedProperty, model.escapeSpeedProperty], () => {
+    const separatorProperty = StringManager.getInstance().getUnitStrings().decimalSeparatorStringProperty;
+    Multilink.multilink([model.mostProbableSpeedProperty, model.escapeSpeedProperty, separatorProperty], () => {
       updateTicks();
       moveDots();
     });
@@ -108,7 +109,7 @@ export class MoleculesNode extends Node {
       left: MOLECULES_NODE_SETTINGS.NOTE_LEFT,
       top: MOLECULES_NODE_SETTINGS.NOTE_TOP,
     });
-    const escapedText = new Text("", { font: FONTS.LABEL, fill: HabitabilityLabColors.escapingColorProperty });
+    const escapedText = new Text("", { font: FONTS.LABEL, fill: HabitabilityLabColors.groundTextColorProperty });
     Multilink.multilink([model.escapedCountProperty, strings.escapedPatternStringProperty], (count, pattern) => {
       escapedText.string = StringUtils.fillIn(pattern, { count });
       escapedText.left = MOLECULES_NODE_SETTINGS.LEFT_LEFT;

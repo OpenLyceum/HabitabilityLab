@@ -32,6 +32,10 @@ export const starlight = (luminositySun: number, distanceAU: number): number => 
 export const absorbedFlux = (starlightEarth: number, albedo: number, spread: HeatSpread = "wholePlanet"): number =>
   (starlightEarth * SOLAR_CONSTANT * (1 - albedo)) / heatSpreadFactor(spread);
 
+/** Starlight reflected, per square metre of the same surface as {@link absorbedFlux}, W m⁻². */
+export const reflectedFlux = (starlightEarth: number, albedo: number, spread: HeatSpread = "wholePlanet"): number =>
+  (starlightEarth * SOLAR_CONSTANT * albedo) / heatSpreadFactor(spread);
+
 /** Infrared emitted per square metre by a surface at temperature T (K), W m⁻². */
 export const emittedFlux = (temperature: number): number => STEFAN_BOLTZMANN * temperature ** 4;
 

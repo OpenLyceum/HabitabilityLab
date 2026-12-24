@@ -12,8 +12,9 @@ import { computeHistory, continuouslyHabitableZone } from "../src/aging-star/mod
 import { zoneStatus } from "../src/common/model/habitableZone.js";
 import { nearestTrack, sampleTrack } from "../src/common/model/stellarTracks.js";
 import { EnergyBalanceModel } from "../src/energy-balance/model/EnergyBalanceModel.js";
-import { EscapeModel } from "../src/escape/model/EscapeModel.js";
+import { EscapeModel, TOP_RADIUS } from "../src/escape/model/EscapeModel.js";
 import { GreenhouseModel } from "../src/greenhouse/model/GreenhouseModel.js";
+import { AU_M, SUN_RADIUS_M } from "../src/HabitabilityLabConstants.js";
 import { ZoneEdgesModel } from "../src/zone-edges/model/ZoneEdgesModel.js";
 
 describe("Energy Balance model", () => {
@@ -68,6 +69,20 @@ describe("Zone Edges model", () => {
     expect(model.selectedStatusProperty.value).toBe("conservative");
   });
 });
+
+/** An independent scan for the first age where `gap` is not negative, at 20 samples per table interval. */
+function scanForContact(times: readonly number[], gap: (age: number) => number) {
+  for (let i = 1; i < times.length; i++) {
+    const start = times[i - 1] as number;
+    const spacing = ((times[i] as number) - start) / 20;
+    for (let j = 1; j <= 20; j++) {
+      if (gap(start + j * spacing) >= 0) {
+        return { firstContact: start + j * spacing, spacing: spacing };
+      }
+    }
+  }
+  return { firstContact: Number.POSITIVE_INFINITY, spacing: 0 };
+}
 
 describe("Aging Star", () => {
   it("stops crediting time at the interpolated conservative-zone exit, including after seeking and reset", () => {
@@ -128,6 +143,51 @@ describe("Aging Star", () => {
     const history = computeHistory(nearestTrack(1), 0.3);
     expect(history.engulfAge).toBeGreaterThan(10000);
     expect(history.engulfAge).toBeLessThan(12100);
+  });
+
+  it("marks engulfment when the star's surface reaches the planet, not at the next table row", () => {
+    const AU_PER_SUN_RADIUS = SUN_RADIUS_M / AU_M;
+    for (const mass of [0.3, 1, 2.5]) {
+      const track = nearestTrack(mass);
+      for (const distance of [0.02, 0.05, 0.1, 0.3, 0.6]) {
+        const gap = (age: number): number => {
+          const star = sampleTrack(track, age);
+          return star.radius * AU_PER_SUN_RADIUS - (distance * track.mass) / star.mass;
+        };
+        const { firstContact, spacing } = scanForContact(
+          track.dataTable.map((row) => row.time),
+          gap,
+        );
+        const { engulfAge, rows } = computeHistory(track, distance);
+        const label = `${mass} solar masses, ${distance} AU`;
+        if (firstContact === Number.POSITIVE_INFINITY) {
+          expect(engulfAge, label).toBe(Number.POSITIVE_INFINITY);
+        } else {
+          expect(Math.abs(engulfAge - firstContact), label).toBeLessThanOrEqual(1.01 * spacing);
+          expect(gap(engulfAge), label).toBeGreaterThanOrEqual(0);
+          expect(gap(engulfAge), label).toBeLessThan(1e-6);
+          expect(
+            rows.some((row) => row.star.ageMyr === engulfAge),
+            label,
+          ).toBe(true);
+        }
+      }
+    }
+  });
+
+  it("flags the core collapse of heavy stars and only of those", () => {
+    const model = new AgingStarModel();
+    for (const [mass, stage, collapsed] of [
+      [1, "whiteDwarf", false],
+      [8, "neutronStar", true],
+      [30, "blackHole", true],
+    ] as const) {
+      model.trackMassProperty.value = mass;
+      expect(model.coreCollapsedProperty.value).toBe(false);
+      model.setAge(Number.POSITIVE_INFINITY);
+      expect(model.stageProperty.value).toBe(stage);
+      expect(model.coreCollapsedProperty.value).toBe(collapsed);
+    }
   });
 
   it("gives Earth's distance a continuously habitable zone for the last 4 Gyr today", () => {
@@ -217,5 +277,38 @@ describe("Escape model", () => {
       model.step(0.05);
     }
     expect(model.escapedCountProperty.value).toBe(0);
+  });
+
+  it("keeps the escape rate steady over several minutes", () => {
+    const model = new EscapeModel();
+    model.presetProperty.value = "moon";
+    model.gasProperty.value = "h2";
+    const escapesIn = (seconds: number): number => {
+      const before = model.escapedCountProperty.value;
+      for (let i = 0; i < seconds * 20; i++) {
+        model.step(0.05);
+      }
+      return model.escapedCountProperty.value - before;
+    };
+    escapesIn(10);
+    const early = escapesIn(60);
+    escapesIn(170);
+    const late = escapesIn(60);
+    expect(early).toBeGreaterThan(100);
+    expect(late / early).toBeGreaterThan(0.7);
+    expect(late / early).toBeLessThan(1.4);
+    expect(model.molecules.filter((molecule) => molecule.r > TOP_RADIUS + 0.05)).toHaveLength(0);
+  });
+
+  it("stops the molecules while paused, but still steps them", () => {
+    const model = new EscapeModel();
+    model.timer.isPlayingProperty.value = false;
+    const before = model.molecules.map((molecule) => molecule.r);
+    model.step(0.1);
+    expect(model.molecules.map((molecule) => molecule.r)).toEqual(before);
+    model.advance(0.1);
+    expect(model.molecules.map((molecule) => molecule.r)).not.toEqual(before);
+    model.reset();
+    expect(model.timer.isPlayingProperty.value).toBe(true);
   });
 });

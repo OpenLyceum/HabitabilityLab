@@ -162,6 +162,9 @@ export class AgingStarModel implements TModel {
   public readonly stageProperty: TReadOnlyProperty<Stage>;
   public readonly extrapolatedProperty: TReadOnlyProperty<boolean>;
 
+  /** The core has collapsed to a neutron star or black hole; the model leaves out what that does to the orbit. */
+  public readonly coreCollapsedProperty: TReadOnlyProperty<boolean>;
+
   private applyingPreset = false;
 
   public constructor() {
@@ -222,6 +225,10 @@ export class AgingStarModel implements TModel {
       }
       return stageOfType(type);
     });
+    this.coreCollapsedProperty = new DerivedProperty(
+      [this.stageProperty],
+      (stage) => stage === "neutronStar" || stage === "blackHole",
+    );
     this.extrapolatedProperty = new DerivedProperty(
       [this.starProperty],
       (star) => !KOPPARAPU_TEMPERATURE_RANGE.contains(star.temperature),

@@ -8,6 +8,7 @@
     "escape": "Échappement"
   },
   "units": {
+    "decimalSeparator": ",",
     "valueUnitsPattern": "{{value}} {{units}}",
     "kelvin": "K",
     "celsius": "°C",
@@ -22,7 +23,17 @@
     "earthRadii": "R<sub>⊕</sub>",
     "earthMasses": "M<sub>⊕</sub>",
     "solarMasses": "M<sub>☉</sub>",
-    "solarRadii": "R<sub>☉</sub>"
+    "solarRadii": "R<sub>☉</sub>",
+    "spoken": {
+      "kelvin": "kelvins",
+      "au": "unités astronomiques",
+      "earthFlux": "fois la lumière stellaire reçue par la Terre",
+      "solarLuminosity": "fois la luminosité du Soleil",
+      "bar": "bar",
+      "kmPerSecond": "kilomètres par seconde",
+      "myr": "millions d'années",
+      "gyr": "milliards d'années"
+    }
   },
   "common": {
     "bodies": {
@@ -203,7 +214,8 @@
     "timeInZonePattern": "Temps passé dans la zone conservatrice : {{value}}",
     "notLocked": "Pas encore en rotation synchrone.",
     "engulfed": "L'étoile a englouti la planète.",
-    "extrapolated": "Étoile hors de 2600–7200 K : limites extrapolées.",
+    "extrapolated": "Étoile hors de 2600–7200 K : limites tracées pour la borne la plus proche.",
+    "supernovaNote": "Le cœur de l'étoile s'est effondré, probablement en supernova. Perdre autant de masse d'un coup éjecterait la plupart des planètes ; ce modèle n'en tient pas compte.",
     "chzPattern": "Habitable pendant les dernières {{duration}}",
     "lockDistance": "Distance de synchronisation",
     "systemTitle": "Vue de dessus",
@@ -220,7 +232,7 @@
     "explanation1": "Les étoiles brillent davantage en vieillissant sur la séquence principale ; la zone habitable s'éloigne donc. Le Soleil était environ 26 % moins lumineux il y a 4,6 milliards d'années, et pourtant la Terre avait de l'eau liquide : c'est le <b>paradoxe du jeune Soleil faible</b>, résolu par un effet de serre plus fort à l'époque.",
     "explanation2": "La <b>zone continûment habitable</b> (hachurée) rassemble les distances restées habitables pendant toute la durée choisie. Il faut un long séjour pour que la vie se développe.",
     "explanation3": "Les étoiles légères vivent bien plus longtemps que les lourdes : une naine rouge de 0,3 M<sub>☉</sub> reste sur la séquence principale environ 400 milliards d'années, une étoile de 2 M<sub>☉</sub> environ un milliard. Mais la zone d'une naine rouge est si proche que ses planètes y sont en rotation synchrone, montrant toujours la même face à l'étoile.",
-    "explanation4": "Quand une étoile devient géante, elle perd de la masse et l'orbite de ses planètes s'élargit. Ce modèle néglige le freinage par les marées qui attire les planètes vers l'étoile ; il est donc généreux : ici, la Terre survit aux phases géantes du Soleil.",
+    "explanation4": "Quand une étoile devient géante, elle perd de la masse et l'orbite de ses planètes s'élargit. Ce modèle néglige le freinage par les marées qui attire les planètes vers l'étoile ; il est donc généreux : ici, la Terre survit aux phases géantes du Soleil. Les étoiles qui commencent avec environ 8 M<sub>☉</sub> ou plus finissent en <b>supernova</b>, ce qui éjecterait la plupart des planètes. Le modèle néglige aussi cet effet ; l'orbite affichée ensuite n'est donc pas réaliste.",
     "lockedPattern": "Rotation synchrone après environ {{age}}."
   },
   "escape": {
@@ -275,14 +287,14 @@
     "showExoplanets": "Exoplanètes de masse et de rayon mesurés",
     "redDwarfHosts": "Étoile hôte sous 4000 K",
     "otherHosts": "Étoile hôte plus chaude",
-    "shorelineNote": "Les naines rouges émettent beaucoup plus de rayons X et d'ultraviolet pour leur luminosité ; la ligne est donc probablement plus haute pour leurs planètes.",
+    "shorelineNote": "Les naines rouges émettent beaucoup plus de rayons X et d'ultraviolet pour leur luminosité ; leurs planètes doivent donc sans doute recevoir encore moins de lumière pour garder une atmosphère : pour elles, la ligne est probablement plus basse sur ce graphique.",
     "equation": "fraction = erfc(√λ) + 2√(λ/π) e<sup>−λ</sup>,  λ = (v<sub>lib</sub>/v<sub>p</sub>)²",
     "shorelineEquation": "S = (v<sub>lib</sub> / 6,5 km/s)<sup>4</sup>",
     "explanationTitle": "Garder une atmosphère",
     "explanation1": "Les molécules d'un gaz ont des vitesses variées, plus grandes quand le gaz est chaud et quand les molécules sont légères. Les rares molécules plus rapides que la <b>vitesse de libération</b> de la planète et dirigées vers le haut partent pour de bon, et les autres reconstituent la queue rapide : le gaz fuit lentement.",
     "explanation2": "Règle pratique : un gaz reste des milliards d'années si la vitesse de libération dépasse six fois sa vitesse typique v<sub>qm</sub>. Avec la haute atmosphère chaude de la Terre (environ 1000 K), la Terre garde l'azote, l'oxygène et l'eau, mais perd l'hydrogène et l'hélium.",
     "explanation3": "L'échappement thermique n'est pas la seule façon de perdre de l'air : le vent solaire et la chimie de la haute atmosphère ont arraché la plus grande partie de celui de Mars. Le <b>rivage cosmique</b> (Zahnle et Catling 2017) résume tout cela à partir des observations : les corps qui ont une atmosphère sont ceux dont la vitesse de libération est grande pour la lumière qu'ils reçoivent ; la ligne de séparation suit S ∝ v<sub>lib</sub><sup>4</sup>.",
-    "explanation4": "Ici, la ligne est tracée à vue à travers le Système solaire, comme dans l'article original. Le JWST ne trouve pas d'atmosphère épaisse sur TRAPPIST-1 b et c, bien qu'elles se trouvent au-dessus : le fort rayonnement X et ultraviolet des naines rouges remonte probablement la ligne pour leurs planètes."
+    "explanation4": "Ici, la ligne est tracée à vue à travers le Système solaire, comme dans l'article original. Le JWST ne trouve pas d'atmosphère épaisse sur TRAPPIST-1 b et c, bien qu'elles se trouvent du côté des <b>Atmosphères</b> : le fort rayonnement X et ultraviolet des naines rouges abaisse probablement la ligne sur ce graphique, vers moins de lumière stellaire, pour leurs planètes."
   },
   "a11y": {
     "energyBalance": {
@@ -346,7 +358,8 @@
         "controlArea": "La zone de contrôle contient des couples étoile-planète prédéfinis, la masse de l'étoile, la distance initiale de la planète, la durée pour la zone continûment habitable, un agrandissement, les commandes de temps et un bouton Tout réinitialiser.",
         "interactionHint": "Faites défiler la vie de l'étoile et regardez la zone habitable passer devant la planète."
       },
-      "currentDetailsPattern": "Âge {{age}}. Stade de l'étoile : {{stage}}, avec {{luminosity}} fois la luminosité du Soleil. Planète à {{distance}} UA : {{status}}.",
+      "currentDetailsPattern": "Âge {{age}}. Stade de l'étoile : {{stage}}, avec {{luminosity}} fois la luminosité du Soleil. {{planet}}",
+      "planetDetailsPattern": "Planète à {{distance}} UA : {{status}}.",
       "controls": {
         "preset": "Couple étoile-planète prédéfini",
         "starMass": "Masse de l'étoile",
@@ -362,7 +375,7 @@
     "escape": {
       "screenSummary": {
         "playArea": "Dans la vue des molécules, la zone de jeu montre des molécules qui s'élèvent de la surface d'une planète et retombent ou s'échappent, la distribution des vitesses du gaz avec la vitesse de libération, et des valeurs. Dans la vue du rivage cosmique, elle montre la vitesse de libération en fonction de la lumière stellaire pour les corps du Système solaire et les exoplanètes, avec la ligne de séparation.",
-        "controlArea": "La zone de contrôle contient le choix de la vue, des corps prédéfinis, le gaz, des curseurs pour la vitesse de libération et la température, et un bouton Tout réinitialiser.",
+        "controlArea": "La zone de contrôle contient le choix de la vue, des corps prédéfinis, le gaz, des curseurs pour la vitesse de libération et la température, les commandes de temps et un bouton Tout réinitialiser.",
         "interactionHint": "Choisissez un corps et un gaz, puis augmentez la température ou diminuez la vitesse de libération jusqu'à ce que le gaz s'échappe."
       },
       "currentDetailsPattern": "{{gas}} à {{temperature}} kelvins avec une vitesse de libération de {{escapeSpeed}} kilomètres par seconde : la vitesse de libération vaut {{ratio}} fois la vitesse typique. {{verdict}}",

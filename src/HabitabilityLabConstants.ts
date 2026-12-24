@@ -197,15 +197,13 @@ export const AGING_STAR_MODEL_SETTINGS = {
   AGE_RANGE_HEADROOM: 1.05,
   /** Late-stage zoom starts at this fraction of the main-sequence lifetime. */
   LATE_ZOOM_START_FACTOR: 0.9,
-  /** Bisection iterations for a continuously habitable-zone boundary (count). */
-  CONTINUOUS_ZONE_ITERATIONS: 48,
   /** Maximum wall-clock interval advanced per rendered frame (s). */
   MAX_FRAME_DT: 0.1,
   /** Cumulative time in the conservative zone at each row, Myr. */
   MYR_PER_YEAR: 1e-6,
   /** Sub-samples per track segment when hunting nonmonotonic zone crossings (count). */
   CROSSING_SUBDIVISIONS: 16,
-  /** Bisection iterations to refine a detected zone-boundary crossing (count). */
+  /** Bisection iterations to refine a zone crossing, engulfment or tidal locking (count). */
   CROSSING_BISECTIONS: 48,
 } as const;
 
@@ -462,7 +460,7 @@ export const ENERGY_BALANCE_SCREEN_VIEW_SETTINGS = {
   /** Years advanced by one press of the step button. */
   BARS_PANEL_WIDTH: 220,
   /** Luminosity control significant figures (dimensionless). */
-  LUMINOSITY_CONTROL_SIGNIFICANT_FIGURES: 2,
+  LUMINOSITY_CONTROL_SIGNIFICANT_FIGURES: 3,
   /** Distance control significant figures (dimensionless). */
   DISTANCE_CONTROL_SIGNIFICANT_FIGURES: 3,
   /** Albedo control significant figures (dimensionless). */
@@ -500,8 +498,10 @@ export const ENERGY_SPACE_NODE_SETTINGS = {
   AXIS_LEFT_MARGIN: 100,
   AXIS_RIGHT_MARGIN: 40,
   PLANET_RADIUS: 13,
-  /** Keyboard step of the planet, decades of distance (Shift: a quarter of it). */
+  /** Keyboard step of the planet, decades of distance (Shift: a quarter of it; Page Up/Down: five of them). */
   KEYBOARD_STEP_DECADES: 0.02,
+  /** Figures a distance set from the keyboard is rounded to. */
+  DISTANCE_SIGNIFICANT_FIGURES: 3,
   BACKGROUND_CORNER_RADIUS: 4,
   SOLAR_MARKS_LINE_WIDTH: 2,
   SOLAR_MARKS_MAX_WIDTH: 60,
@@ -560,6 +560,9 @@ export const ESCAPE_SCREEN_VIEW_SETTINGS = {
   READOUTS_MIN_WIDTH_OFFSET: 24, // px
   READOUTS_MAX_WIDTH_OFFSET: 24, // px
 
+  /** Wall-clock seconds the swarm advances for one press of the step button. */
+  STEP_SECONDS: 0.1,
+  TIME_CONTROL_RIGHT_OFFSET: 20, // px
   MOLECULES_WIDTH: 210,
   DISTRIBUTION_WIDTH: 360,
   DISTRIBUTION_HEIGHT: 200,
@@ -686,9 +689,9 @@ export const GREENHOUSE_SCREEN_VIEW_SETTINGS = {
   /** Albedo control delta (dimensionless). */
   ALBEDO_CONTROL_DELTA: 0.01,
   /** Optical depth control significant figures (dimensionless). */
-  OPTICAL_DEPTH_CONTROL_SIGNIFICANT_FIGURES: 2,
+  OPTICAL_DEPTH_CONTROL_SIGNIFICANT_FIGURES: 3,
   /** Pressure control significant figures (dimensionless). */
-  PRESSURE_CONTROL_SIGNIFICANT_FIGURES: 2,
+  PRESSURE_CONTROL_SIGNIFICANT_FIGURES: 3,
   CONTROL_PANEL_SPACING: 8,
   COLUMN_BOX_SPACING: 8,
   READOUTS_SPACING: 5,
@@ -720,6 +723,10 @@ export const PHASE_DIAGRAM_NODE_SETTINGS = {
   NAME_MAX_WIDTH: 60,
   PLANET_DOT_RADIUS: 7,
   PLANET_DOT_LINE_WIDTH: 2,
+  /** Off-scale arrowhead between the planet dot and the edge it has gone past. */
+  OFF_SCALE_ARROW_LENGTH: 9,
+  OFF_SCALE_ARROW_HALF_WIDTH: 6,
+  OFF_SCALE_ARROW_GAP: 2,
 } as const;
 
 /** Settings for preferences/HabitabilityLabPreferencesNode.ts. Layout lengths are in px; counts and ratios are dimensionless. */
@@ -806,6 +813,9 @@ export const ZONE_SYSTEM_VIEW_NODE_SETTINGS = {
   BACKGROUND_CORNER_RADIUS: 4,
   SCALE_BAR_LINE_WIDTH: 2,
   DOT_LINE_WIDTH: 2,
+  /** Dark outline that sets the selected planet's white ring off from the light zones. */
+  SELECTION_OUTLINE_RADIUS: 7.25,
+  SELECTION_OUTLINE_LINE_WIDTH: 1.5,
   LEFT_LEFT: 12,
 } as const;
 

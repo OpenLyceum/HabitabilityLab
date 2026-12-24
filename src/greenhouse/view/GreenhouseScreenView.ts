@@ -105,6 +105,7 @@ export class GreenhouseScreenView extends ScreenView {
       {
         logarithmic: true,
         unitsProperty: units.earthFluxStringProperty,
+        spokenUnitsProperty: units.spoken.earthFluxStringProperty,
         significantFigures: GREENHOUSE_SCREEN_VIEW_SETTINGS.STARLIGHT_CONTROL_SIGNIFICANT_FIGURES,
       },
     );
@@ -128,6 +129,7 @@ export class GreenhouseScreenView extends ScreenView {
       {
         logarithmic: true,
         unitsProperty: units.barStringProperty,
+        spokenUnitsProperty: units.spoken.barStringProperty,
         significantFigures: GREENHOUSE_SCREEN_VIEW_SETTINGS.PRESSURE_CONTROL_SIGNIFICANT_FIGURES,
       },
     );
